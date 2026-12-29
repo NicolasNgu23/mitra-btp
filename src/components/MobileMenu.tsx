@@ -18,7 +18,7 @@ export default function MobileMenu() {
         aria-label="Ouvrir le menu"
         aria-haspopup="dialog"
         onClick={() => setIsOpen(true)}
-        className="press -mr-2 grid size-10 place-items-center rounded-lg hover:bg-ink/5"
+        className="press -mr-2 grid size-10 place-items-center rounded-lg hover:bg-current/10"
       >
         <Menu size={20} strokeWidth={1.5} aria-hidden />
       </button>

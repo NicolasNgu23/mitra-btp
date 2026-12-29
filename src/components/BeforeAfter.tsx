@@ -6,7 +6,7 @@ import { useState, type CSSProperties } from "react";
 import after from "@/images/hall-trappes-apres.jpg";
 import during from "@/images/hall-trappes-pendant.jpg";
 
-const sizes = "(min-width: 1024px) 560px, 100vw";
+const sizes = "(min-width: 1024px) 48vw, 100vw";
 
 /**
  * Un curseur natif couvre toute la photo, ce qui donne le glisser, le toucher et les flèches du clavier.
@@ -30,7 +30,6 @@ export default function BeforeAfter() {
           alt="Le hall une fois tout le carrelage posé"
           fill
           sizes={sizes}
-          loading="eager"
           className="object-cover"
         />
         <div className="absolute inset-0" style={{ clipPath: "inset(0 calc(100% - var(--edge)) 0 0)" }}>
@@ -39,8 +38,6 @@ export default function BeforeAfter() {
             alt="Le hall pendant la pose, avec la colle peignée et les outils au sol"
             fill
             sizes={sizes}
-            preload
-            fetchPriority="high"
             className="object-cover"
           />
         </div>

@@ -33,6 +33,11 @@
   --shadow-card: 0 0 0 1px rgb(26 28 23 / 0.06), 0 1px 2px rgb(26 28 23 / 0.04);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-reveal: cubic-bezier(0.4, 0.5, 0.1, 1);
+}
+
+:root {
+  --page-margin: clamp(16px, 3vw, 64px);
 }
 
 @property --split {
@@ -110,13 +115,7 @@ dialog.modal::backdrop {
 
 @utility container-page {
   width: 100%;
-  max-width: 1264px;
-  margin-inline: auto;
-  padding-inline: 16px;
-
-  @media (width >= 768px) {
-    padding-inline: 32px;
-  }
+  padding-inline: var(--page-margin);
 }
 
 @utility press {
@@ -154,5 +153,125 @@ dialog.modal::backdrop {
     width: 40px;
     height: 100%;
     border: 0;
+  }
+}
+
+/* Sur l'accueil, l'en-tête est posé sur la photo, puis redevient plein une fois la photo passée. */
+.site-header {
+  background: var(--color-page);
+  box-shadow: 0 1px 0 rgb(26 28 23 / 0.08);
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    color 200ms ease;
+
+  .wordmark-trade {
+    fill: var(--color-accent);
+    transition: fill 200ms ease;
+  }
+
+  body:has([data-hero-section]) & {
+    position: fixed;
+  }
+
+  html:not([data-hero="past"]) body:has([data-hero-section]) & {
+    background: transparent;
+    box-shadow: none;
+    color: white;
+
+    .wordmark-trade {
+      fill: currentColor;
+    }
+  }
+
+  html:not([data-hero="past"], [data-hero="docked"]) body:has([data-hero-section]) & .header-logo {
+    visibility: hidden;
+  }
+}
+
+.hero-shade {
+  background:
+    linear-gradient(rgb(0 0 0 / 0.4), transparent 200px),
+    rgb(0 0 0 / 0.4);
+}
+
+.hero-wordmark {
+  transform-origin: left bottom;
+  will-change: transform;
+
+  html:is([data-hero="docked"], [data-hero="past"]) & {
+    visibility: hidden;
+  }
+}
+
+/* Ouverture reprise de tilesuite.lu : les lettres montent, la photo s'ouvre depuis le coin, puis le texte arrive. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-wordmark {
+    animation: hero-ink 500ms ease 1500ms backwards;
+
+    path {
+      animation: hero-letter 1300ms var(--ease-reveal) backwards;
+      animation-delay: calc(200ms + var(--letter) * 15ms);
+    }
+  }
+
+  .hero-media {
+    animation: hero-open 1800ms var(--ease-reveal) 800ms backwards;
+  }
+
+  .hero-photo {
+    transform-origin: left top;
+    animation: hero-zoom 1800ms var(--ease-reveal) 800ms backwards;
+  }
+
+  .hero-shade {
+    animation: hero-fade 1600ms ease 800ms backwards;
+  }
+
+  .hero-title,
+  body:has([data-hero-section]) .site-header > div {
+    animation: hero-rise 1300ms var(--ease-reveal) 1600ms backwards;
+  }
+}
+
+@keyframes hero-ink {
+  from {
+    color: var(--color-ink);
+  }
+}
+
+@keyframes hero-letter {
+  from {
+    transform: translateY(400px) scaleY(1.4);
+  }
+}
+
+@keyframes hero-open {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 0, 0 0);
+    transform: rotate(5deg);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    transform: none;
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(0.5);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
   }
 }

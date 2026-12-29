@@ -2,6 +2,7 @@ import Image from "next/image";
 import BeforeAfter from "@/components/BeforeAfter";
 import ButtonLink from "@/components/ButtonLink";
 import Gallery from "@/components/Gallery";
+import Hero from "@/components/Hero";
 import ProjectList from "@/components/ProjectList";
 import SectionHeading from "@/components/SectionHeading";
 import { clients, electricalProjects, flooringProjects, testimonial } from "@/data/projects";
@@ -24,10 +25,11 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
 
-      <section className="container-page grid gap-8 pt-8 pb-20 lg:grid-cols-2 lg:items-center lg:gap-12 lg:pt-12 lg:pb-28">
-        <div>
-          <h1 className="text-hero">Carreleurs et poseurs de sols en Île-de-France</h1>
-          <p className="mt-4 max-w-[44ch] text-heading text-muted">
+      <Hero />
+
+      <section className="container-page grid gap-8 py-20 lg:grid-cols-2 lg:gap-12 lg:py-28">
+        <div className="lg:order-2">
+          <p className="max-w-[24ch] text-hero">
             Carrelage, faïence et sols PVC pour les promoteurs, les entreprises générales et les particuliers.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">

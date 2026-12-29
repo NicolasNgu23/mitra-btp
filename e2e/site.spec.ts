@@ -55,6 +55,39 @@ test("les liens du menu amènent leur titre sous l'en-tête", async ({ page, isM
   }
 });
 
+test("le logo géant rétrécit jusqu'à prendre la place de celui de l'en-tête", async ({ page }) => {
+  await page.goto("/");
+  const root = page.locator("html");
+  const large = page.locator("[data-hero-section] .wordmark");
+  const small = page.locator("[data-header-wordmark]");
+
+  await expect(root).toHaveAttribute("data-hero", "top");
+  await expect(small).toBeHidden();
+  await page.evaluate(() => Promise.all(document.getAnimations().map(({ finished }) => finished)));
+  const fullWidth = (await large.boundingBox())!.width;
+
+  await page.evaluate(() => window.scrollTo({ top: 200, behavior: "instant" }));
+  await expect.poll(async () => (await large.boundingBox())!.width).toBeLessThan(fullWidth * 0.95);
+
+  const distance = await page.evaluate(() => {
+    const [hero, header] = ["[data-hero-section] .hero-wordmark", "[data-header-wordmark]"].map(
+      (selector) => document.querySelector<HTMLElement>(selector)!,
+    );
+    return hero.offsetTop + hero.offsetHeight - header.offsetTop - header.offsetHeight;
+  });
+  await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), distance);
+  await expect(root).toHaveAttribute("data-hero", "docked");
+  await expect(small).toBeVisible();
+  const [from, to] = [(await large.boundingBox())!, (await small.boundingBox())!];
+  for (const side of ["x", "y", "width"] as const) expect(Math.abs(from[side] - to[side]), side).toBeLessThan(1.5);
+
+  await page.evaluate(() => window.scrollBy({ top: 200, behavior: "instant" }));
+  await expect(root).toHaveAttribute("data-hero", "past");
+
+  await page.goto("/contact");
+  await expect(small).toBeVisible();
+});
+
 test("la comparaison se règle au clavier et au glisser", async ({ page, isMobile }) => {
   await page.goto("/");
   const slider = page.getByRole("slider");
@@ -66,6 +99,7 @@ test("la comparaison se règle au clavier et au glisser", async ({ page, isMobil
   await expect(slider).toHaveValue("0");
 
   if (isMobile) return;
+  await slider.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
   const box = (await slider.boundingBox())!;
   await page.mouse.move(box.x + 20, box.y + 200);
   await page.mouse.down();

@@ -13,5 +13,6 @@ Site vitrine en français. Commandes et emplacement du contenu dans `README.md`.
 - Tailles de texte 12, 14, 21, 32 et `text-hero` pour le titre d'accueil. Espacements multiples de 4 px. Icônes Lucide, 16 px, trait 1,5.
 - Rayon intérieur = rayon extérieur moins la marge, avec un minimum de 6 px.
 - Toute modale passe par `Modal` (croix, clic dehors, Échap, retour du focus).
-- Animer seulement `transform`, `opacity` et la séparation du comparateur, et respecter `prefers-reduced-motion`.
+- Animer seulement `transform`, `opacity`, la séparation du comparateur et l'ouverture de la photo d'accueil, et respecter `prefers-reduced-motion`.
+- L'accueil reprend l'effet de tilesuite.lu. Le logo géant rétrécit au défilement jusqu'à celui de l'en-tête (`Hero`, `wordmarkAt`), Lenis donne l'inertie. La photo `sol-en-cours.jpg` est générée, ne jamais la présenter comme un chantier de l'entreprise.
 - Avant un push, lint, typecheck, tests, build et parcours e2e au vert.
