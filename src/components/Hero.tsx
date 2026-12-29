@@ -4,7 +4,7 @@ import Lenis from "lenis";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import Wordmark from "@/components/Wordmark";
-import photo from "@/images/sol-en-cours.jpg";
+import photo from "@/images/grands-carreaux.jpg";
 import { wordmarkAt } from "@/lib/wordmarkAt";
 
 /**
@@ -65,7 +65,7 @@ export default function Hero() {
         <div className="hero-photo absolute inset-0">
           <Image
             src={photo}
-            alt="Sol en grands carreaux beiges en cours de pose, avec la colle peignée et les outils du carreleur"
+            alt="Grands carreaux effet marbre, pierre et béton, alignés en diagonale sur un fond sable"
             fill
             sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
             preload
