@@ -18,7 +18,7 @@ export const gallery: GalleryPhoto[] = [
   {
     image: hallRomainville,
     title: "Hall d’entrée à Romainville",
-    description: "Carreaux grand format, chantier mené avec Paris Ouest Construction.",
+    description: "Carreaux grand format posés avec Paris Ouest Construction.",
     alt: "Sol de hall en grands carreaux gris foncé aux joints clairs",
     isTall: true,
   },
@@ -38,14 +38,14 @@ export const gallery: GalleryPhoto[] = [
   },
   {
     image: grandFormat,
-    title: "Chez un particulier",
+    title: "Sol chez un particulier",
     description: "Carrelage grand format posé par-dessus l’ancien carrelage.",
     alt: "Grande pièce au sol carrelé en cours de pose, avec des croisillons rouges entre les carreaux",
     isTall: true,
   },
   {
     image: localTechnique,
-    title: "Local à ordures ménagères",
+    title: "Local poubelles",
     description: "Fourniture et pose d’un carrelage antidérapant.",
     alt: "Local vide au sol carrelé beige avec un siphon central et des murs en faïence noire",
     isTall: false,

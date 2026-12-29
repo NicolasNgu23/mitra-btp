@@ -26,14 +26,12 @@ La première fois, `pnpm exec playwright install chromium` installe le navigateu
 
 - `src/data/site.ts`, le nom, la description, les coordonnées et les informations légales. Un champ à `null` ne s'affiche pas sur le site, et les mentions légales indiquent qu'il reste à compléter. Elles restent hors de Google tant qu'il en manque un.
 - `src/data/gallery.ts`, les photos des réalisations.
-- `src/data/projects.ts`, les chantiers, les logos et le témoignage.
+- `src/data/projects.ts`, les chantiers et les logos.
 - `src/images/`, les images. Next.js les compresse et les redimensionne tout seul.
 
-## Recevoir les demandes de devis
+## Afficher un contact
 
-Le formulaire envoie un email par [Resend](https://resend.com). Copier `.env.example` en `.env.local` et le remplir, puis ajouter les mêmes variables chez l'hébergeur. Sans elles, le formulaire affiche que la demande n'est pas partie.
-
-Un champ invisible écarte les robots simples. Avant la mise en ligne, ajouter une limite de requêtes sur `/api/contact` dans le pare-feu de l'hébergeur.
+Remplir `phone` ou `email` dans `src/data/site.ts` fait apparaître un bouton dans l'en-tête, le menu et sous les réalisations. Tant que les deux sont à `null`, le site n'a aucun moyen de contact.
 
 ## Aperçus
 

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import ButtonLink from "@/components/ButtonLink";
 import Modal from "@/components/Modal";
-import { navigation } from "@/data/site";
+import { contactLink, navigation } from "@/data/site";
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -30,9 +30,11 @@ export default function MobileMenu() {
                 {label}
               </Link>
             ))}
-            <div className="mt-4 grid">
-              <ButtonLink href="/contact">Demander un devis</ButtonLink>
-            </div>
+            {contactLink && (
+              <div className="mt-4 grid">
+                <ButtonLink href={contactLink.href}>{contactLink.label}</ButtonLink>
+              </div>
+            )}
           </nav>
         </Modal>
       )}

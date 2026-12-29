@@ -4,8 +4,8 @@ import Gallery from "@/components/Gallery";
 import Hero from "@/components/Hero";
 import ProjectList from "@/components/ProjectList";
 import RisingWords from "@/components/RisingWords";
-import { projects, testimonial } from "@/data/projects";
-import { SITE_URL, site } from "@/data/site";
+import { projects } from "@/data/projects";
+import { contactLink, SITE_URL, site } from "@/data/site";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -32,7 +32,7 @@ export default function HomePage() {
             <RisingWords text="De père en fils depuis 25 ans" />
           </h2>
           <p className="mx-auto mt-7 max-w-[35em] text-balance text-intro">
-            <RisingWords text={"Mitra BTP est une entreprise familiale. Nous posons du carrelage, de la faïence et des sols PVC, d’une salle de bain chez un particulier à 4\u00a0500\u00a0m² de sols dans un programme neuf."} />
+            <RisingWords text={"Nous posons du carrelage, de la faïence et des sols PVC, chez un particulier comme sur un programme de 146\u00a0studios."} />
           </p>
         </div>
         <div className="mt-20 lg:mt-34">
@@ -46,7 +46,7 @@ export default function HomePage() {
             <RisingWords text="Nos chantiers" />
           </h2>
           <p className="max-w-[34em] text-intro md:pt-2">
-            <RisingWords text="Nous posons les sols de programmes de logements en Île-de-France, et nous avons aussi mené des chantiers d’électricité." />
+            <RisingWords text="Nous avons posé les sols de trois programmes de logements et réalisé deux chantiers d’électricité." />
           </p>
         </div>
         <ProjectList projects={projects} />
@@ -58,36 +58,13 @@ export default function HomePage() {
             <RisingWords text="Nos réalisations" />
           </h2>
           <Gallery />
-          <div className="mt-14 grid sm:justify-center lg:mt-26">
-            <ButtonLink href="/contact" variant="outline">
-              Demander un devis
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
-
-      <section className="container-inset py-20 lg:py-34">
-        <figure className="md:text-center">
-          <blockquote className="mx-auto max-w-[20em] text-balance text-title font-[450]">« {testimonial.quote} »</blockquote>
-          <figcaption className="mt-4 text-body text-muted">
-            {testimonial.author}, {testimonial.role}
-          </figcaption>
-        </figure>
-      </section>
-
-      <section className="bg-accent text-white">
-        <div className="container-page flex flex-col gap-8 py-16 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="text-title">Un sol à poser ou à refaire</h2>
-            <p className="mt-2 max-w-[56ch] text-body text-white/85">
-              Décrivez la pièce, la surface et le revêtement voulu. Nous préparons votre devis à partir de là.
-            </p>
-          </div>
-          <div>
-            <ButtonLink href="/contact" variant="inverted">
-              Demander un devis
-            </ButtonLink>
-          </div>
+          {contactLink && (
+            <div className="mt-14 grid sm:justify-center lg:mt-26">
+              <ButtonLink href={contactLink.href} variant="outline">
+                {contactLink.label}
+              </ButtonLink>
+            </div>
+          )}
         </div>
       </section>
     </main>

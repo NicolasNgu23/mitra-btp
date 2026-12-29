@@ -10,7 +10,7 @@ export default function ClientLogos() {
   return (
     <div>
       <h3 className="container-inset text-display">
-        <RisingWords text="Nous avons travaillé sur des chantiers de" />
+        <RisingWords text="Nous avons travaillé avec" />
       </h3>
       <div className="client-logos mt-10 overflow-hidden lg:mt-14">
         <ul className="flex w-max items-center">

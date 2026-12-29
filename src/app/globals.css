@@ -11,7 +11,6 @@
   --color-accent-strong: #1f450a;
   --color-night: #12140f;
   --color-idle: #eeeee9;
-  --color-danger: #a3271b;
 
   --text-*: initial;
   /* Resserrement qui rapproche Instrument Sans de Hendriz, la police de tilesuite.lu. */
@@ -386,10 +385,6 @@ dialog.modal::backdrop {
 
     ul {
       animation: client-logos 95s linear infinite;
-    }
-
-    &:hover ul {
-      animation-play-state: paused;
     }
   }
 

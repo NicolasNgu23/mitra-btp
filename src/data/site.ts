@@ -4,7 +4,7 @@ export const site = {
   name: "Mitra BTP",
   title: "Mitra BTP, pose de carrelage et sols en Île-de-France",
   description:
-    "Pose de carrelage, faïence et sols PVC en Île-de-France. Entreprise familiale depuis 25 ans. Demandez un devis.",
+    "Mitra BTP pose du carrelage, de la faïence et des sols PVC en Île-de-France, chez les particuliers et dans les programmes neufs. Entreprise familiale depuis 25 ans.",
 };
 
 /** Un champ à `null` n'est pas encore confirmé par l'entreprise et ne s'affiche pas sur le site. */
@@ -33,6 +33,13 @@ export const company: {
   publicationDirector: null,
   insurance: null,
 };
+
+/** Bouton de contact du site. Il apparaît dès qu'un téléphone ou un email est renseigné. */
+export const contactLink = company.phone
+  ? { href: `tel:${company.phone.replace(/[^\d+]/g, "")}`, label: "Appeler Mitra BTP" }
+  : company.email
+    ? { href: `mailto:${company.email}`, label: "Demander un devis" }
+    : null;
 
 export const isLegalNoticeComplete = Object.values(company).every((value) => value !== null);
 

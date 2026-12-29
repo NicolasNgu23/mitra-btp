@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // L'ancien site avait une page de contact, encore connue de Google.
+  async redirects() {
+    return [{ source: "/contact", destination: "/", permanent: false }];
+  },
   async headers() {
     return [
       {

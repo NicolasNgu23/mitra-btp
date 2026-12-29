@@ -15,6 +15,5 @@ export default defineConfig({
     command: `pnpm start --port ${port}`,
     port,
     reuseExistingServer: true,
-    env: { RESEND_API_KEY: "", CONTACT_TO: "" },
   },
 });

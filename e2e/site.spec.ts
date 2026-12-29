@@ -3,7 +3,6 @@ import { expect, test } from "@playwright/test";
 
 const pages = [
   { path: "/", heading: "Carreleurs et poseurs de sols en Île-de-France" },
-  { path: "/contact", heading: "Demander un devis" },
   { path: "/mentions-legales", heading: "Mentions légales" },
   { path: "/page-inconnue", heading: "Cette page n’existe pas" },
 ];
@@ -36,14 +35,15 @@ test("les fichiers pour les moteurs pointent vers mitra-btp.com", async ({ reque
   const sitemap = await (await request.get("/sitemap.xml")).text();
 
   expect(robots).toContain("https://mitra-btp.com/sitemap.xml");
-  expect(sitemap).toContain("<loc>https://mitra-btp.com/contact</loc>");
+  expect(sitemap).toContain("<loc>https://mitra-btp.com/</loc>");
+  expect(sitemap).not.toContain("contact");
   expect(sitemap).not.toContain("mentions-legales");
   expect((await request.get("/page-inconnue")).status()).toBe(404);
 });
 
 test("les liens du menu amènent leur titre sous l'en-tête", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/contact");
+  await page.goto("/mentions-legales");
 
   for (const [link, title] of [
     ["Réalisations", "Nos réalisations"],
@@ -95,7 +95,7 @@ test("le logo géant rétrécit jusqu'à prendre la place de celui de l'en-tête
   await page.evaluate(() => window.scrollBy({ top: 200, behavior: "instant" }));
   await expect(root).toHaveAttribute("data-hero", "past");
 
-  await page.goto("/contact");
+  await page.goto("/mentions-legales");
   await expect(small).toBeVisible();
 });
 
@@ -164,45 +164,4 @@ test("les photos s'agrandissent, défilent et se ferment de trois façons", asyn
   await firstPhoto.click();
   await page.mouse.click(5, 5);
   await expect(dialog).toHaveCount(0);
-});
-
-test.describe("formulaire de devis", () => {
-  test.beforeEach(({ page }) => page.goto("/contact"));
-
-  test("signale les champs vides et place le curseur sur le premier", async ({ page }) => {
-    await page.getByRole("button", { name: "Envoyer ma demande" }).click();
-
-    await expect(page.getByLabel("Prénom")).toBeFocused();
-    await expect(page.getByText("Indiquez votre prénom.")).toBeVisible();
-    await expect(page.getByText("Indiquez une adresse complète")).toBeVisible();
-  });
-
-  const fill = async (page: import("@playwright/test").Page) => {
-    await page.getByLabel("Prénom").fill("Ana");
-    await page.getByLabel("Nom", { exact: true }).fill("Martin");
-    await page.getByLabel("Email").fill("ana@exemple.fr");
-    await page.getByLabel("Travaux souhaités").fill("Carrelage du salon");
-    await page.getByLabel("Votre projet").fill("Pose de 40 m² de carrelage.");
-    await page.getByRole("button", { name: "Envoyer ma demande" }).click();
-  };
-
-  test("dit que l'envoi a échoué et garde le texte", async ({ page }) => {
-    // Le vrai serveur, sans clé Resend, répond par un échec.
-    await fill(page);
-
-    await expect(page.getByText("Votre demande n’est pas partie.")).toBeVisible();
-    await expect(page.getByLabel("Votre projet")).toHaveValue("Pose de 40 m² de carrelage.");
-  });
-
-  test("confirme l'envoi", async ({ page }) => {
-    await page.route("/api/contact", (route) => route.fulfill({ json: { ok: true } }));
-    await fill(page);
-
-    await expect(page.getByRole("heading", { name: "Votre demande est envoyée" })).toBeFocused();
-  });
-
-  test("le serveur refuse une demande invalide", async ({ request }) => {
-    expect((await request.post("/api/contact", { data: { email: "x" } })).status()).toBe(400);
-    expect((await request.post("/api/contact", { data: "pas du JSON" })).status()).toBe(400);
-  });
 });

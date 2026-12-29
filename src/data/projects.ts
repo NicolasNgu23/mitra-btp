@@ -24,7 +24,7 @@ export const projects: Project[] = [
   {
     title: "Trappes Focus",
     client: "Nexity",
-    description: "Lot sols durs d’un programme de 79 logements répartis sur 3 bâtiments.",
+    description: "Pose des sols durs de 79 logements, répartis dans 3 bâtiments.",
     surface: { value: "1 300 m²", label: "de carrelage" },
     image: trappes,
     alt: "Immeubles clairs du programme Trappes Focus vus depuis la rue",
@@ -49,8 +49,8 @@ export const projects: Project[] = [
     title: "Romainville Fareva",
     client: "Paris Ouest Construction",
     description:
-      "Sols de 146 studios et espaces de vie d’artistes, dont 4 000 m² de PVC et 500 m² de carrelage.",
-    surface: { value: "4 500 m²", label: "de PVC et de carrelage" },
+      "Pose des sols de 146 studios et espaces de vie d’artistes.",
+    surface: { value: "4 000 m²", label: "de PVC et 500 m² de carrelage" },
     image: romainville,
     alt: "Vue aérienne du quartier de l’Horloge à Romainville",
     link: {
@@ -90,9 +90,3 @@ export const clients = [
   { name: "Saemes", logo: saemes, height: 48 },
   { name: "Bouygues Immobilier", logo: bouygues, height: 44 },
 ];
-
-export const testimonial = {
-  quote: "Une entreprise sérieuse et des collaborateurs qualifiés.",
-  author: "Ramzy Djerourou",
-  role: "Ingénieur travaux chez Paris Ouest Construction",
-};

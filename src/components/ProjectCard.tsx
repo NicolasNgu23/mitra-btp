@@ -40,7 +40,7 @@ export default function ProjectCard({ project, position, isOpen, onToggle }: Pro
         <div className="project-content overflow-hidden">
           <div className="pt-6 md:max-w-[52%] md:pt-7">
             <p className="text-body text-white/75">
-              Pour {client}
+              Avec {client}
               {surface && `, ${surface.value} ${surface.label}`}
             </p>
             <p className="mt-2 text-body">{description}</p>
