@@ -1,0 +1,17 @@
+@AGENTS.md
+
+# Mitra BTP
+
+Site vitrine en français. Commandes et emplacement du contenu dans `README.md`.
+
+## Règles
+
+- Repo public. Aucune clé, aucun `.env`, aucune donnée privée de l'entreprise ou de ses clients.
+- Aucun fait inventé. Une information non confirmée par l'entreprise reste à `null` dans `src/data/site.ts`.
+- Textes courts et précis, casse de phrase, sans majuscules décoratives, sans emoji et sans tiret cadratin.
+- Couleurs du logo. Un seul accent, le vert `accent`. L'or reste dans le logo.
+- Tailles de texte 12, 14, 21, 32 et `text-hero` pour le titre d'accueil. Espacements multiples de 4 px. Icônes Lucide, 16 px, trait 1,5.
+- Rayon intérieur = rayon extérieur moins la marge, avec un minimum de 6 px.
+- Toute modale passe par `Modal` (croix, clic dehors, Échap, retour du focus).
+- Animer seulement `transform`, `opacity` et la séparation du comparateur, et respecter `prefers-reduced-motion`.
+- Avant un push, lint, typecheck, tests, build et parcours e2e au vert.

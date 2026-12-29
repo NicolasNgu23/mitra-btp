@@ -1,0 +1,142 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const pages = [
+  { path: "/", heading: "Carreleurs et poseurs de sols en Île-de-France" },
+  { path: "/contact", heading: "Demander un devis" },
+  { path: "/mentions-legales", heading: "Mentions légales" },
+  { path: "/page-inconnue", heading: "Cette page n’existe pas" },
+];
+
+for (const { path, heading } of pages) {
+  test(`${path} a un seul h1, tient en largeur et passe axe`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(path);
+
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText([heading]);
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width} px`).toBeLessThanOrEqual(width);
+    }
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map(({ id, nodes }) => `${id} ${nodes[0]?.html}`)).toEqual([]);
+  });
+}
+
+test("les fichiers pour les moteurs pointent vers mitra-btp.com", async ({ request }) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+
+  expect(robots).toContain("https://mitra-btp.com/sitemap.xml");
+  expect(sitemap).toContain("<loc>https://mitra-btp.com/contact</loc>");
+  expect(sitemap).not.toContain("mentions-legales");
+  expect((await request.get("/page-inconnue")).status()).toBe(404);
+});
+
+test("les liens du menu amènent leur titre sous l'en-tête", async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/contact");
+
+  for (const [link, title] of [
+    ["Réalisations", "Nos réalisations"],
+    ["Chantiers", "Nos chantiers"],
+    ["L’entreprise", "De père en fils depuis 25 ans"],
+  ]) {
+    if (isMobile) await page.getByRole("button", { name: "Ouvrir le menu" }).click();
+    await page
+      .getByRole("navigation", { name: isMobile ? "Menu" : "Principale" })
+      .getByRole("link", { name: link })
+      .click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+
+    const heading = page.getByRole("heading", { name: title });
+    await expect(heading).toBeInViewport();
+    await expect.poll(async () => (await heading.boundingBox())?.y).toBeGreaterThan(64);
+  }
+});
+
+test("la comparaison se règle au clavier et au glisser", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const slider = page.getByRole("slider");
+
+  await slider.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(slider).toHaveValue("51");
+  await page.keyboard.press("Home");
+  await expect(slider).toHaveValue("0");
+
+  if (isMobile) return;
+  const box = (await slider.boundingBox())!;
+  await page.mouse.move(box.x + 20, box.y + 200);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.75, box.y + 200, { steps: 5 });
+  await page.mouse.up();
+  expect(Number(await slider.inputValue())).toBeGreaterThan(70);
+});
+
+test("les photos s'agrandissent, défilent et se ferment de trois façons", async ({ page }) => {
+  await page.goto("/");
+  const firstPhoto = page.getByRole("button", { name: "Agrandir la photo, Hall d’entrée à Romainville" });
+  const dialog = page.getByRole("dialog");
+
+  await firstPhoto.click();
+  await expect(dialog).toContainText("Hall d’entrée à Romainville");
+  await dialog.getByRole("button", { name: "Photo suivante" }).click();
+  await expect(dialog).toContainText("autour de la baignoire");
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await expect(dialog).toContainText("antidérapant");
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(firstPhoto).toBeFocused();
+
+  await firstPhoto.click();
+  await dialog.getByRole("button", { name: "Fermer" }).click();
+  await expect(dialog).toHaveCount(0);
+
+  await firstPhoto.click();
+  await page.mouse.click(5, 5);
+  await expect(dialog).toHaveCount(0);
+});
+
+test.describe("formulaire de devis", () => {
+  test.beforeEach(({ page }) => page.goto("/contact"));
+
+  test("signale les champs vides et place le curseur sur le premier", async ({ page }) => {
+    await page.getByRole("button", { name: "Envoyer ma demande" }).click();
+
+    await expect(page.getByLabel("Prénom")).toBeFocused();
+    await expect(page.getByText("Indiquez votre prénom.")).toBeVisible();
+    await expect(page.getByText("Indiquez une adresse complète")).toBeVisible();
+  });
+
+  const fill = async (page: import("@playwright/test").Page) => {
+    await page.getByLabel("Prénom").fill("Ana");
+    await page.getByLabel("Nom", { exact: true }).fill("Martin");
+    await page.getByLabel("Email").fill("ana@exemple.fr");
+    await page.getByLabel("Travaux souhaités").fill("Carrelage du salon");
+    await page.getByLabel("Votre projet").fill("Pose de 40 m² de carrelage.");
+    await page.getByRole("button", { name: "Envoyer ma demande" }).click();
+  };
+
+  test("dit que l'envoi a échoué et garde le texte", async ({ page }) => {
+    // Le vrai serveur, sans clé Resend, répond par un échec.
+    await fill(page);
+
+    await expect(page.getByText("Votre demande n’est pas partie.")).toBeVisible();
+    await expect(page.getByLabel("Votre projet")).toHaveValue("Pose de 40 m² de carrelage.");
+  });
+
+  test("confirme l'envoi", async ({ page }) => {
+    await page.route("/api/contact", (route) => route.fulfill({ json: { ok: true } }));
+    await fill(page);
+
+    await expect(page.getByRole("heading", { name: "Votre demande est envoyée" })).toBeFocused();
+  });
+
+  test("le serveur refuse une demande invalide", async ({ request }) => {
+    expect((await request.post("/api/contact", { data: { email: "x" } })).status()).toBe(400);
+    expect((await request.post("/api/contact", { data: "pas du JSON" })).status()).toBe(400);
+  });
+});
