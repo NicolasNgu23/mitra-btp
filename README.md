@@ -34,3 +34,7 @@ La première fois, `pnpm exec playwright install chromium` installe le navigateu
 Le formulaire envoie un email par [Resend](https://resend.com). Copier `.env.example` en `.env.local` et le remplir, puis ajouter les mêmes variables chez l'hébergeur. Sans elles, le formulaire affiche que la demande n'est pas partie.
 
 Un champ invisible écarte les robots simples. Avant la mise en ligne, ajouter une limite de requêtes sur `/api/contact` dans le pare-feu de l'hébergeur.
+
+## Aperçus
+
+Une adresse autre que `mitra-btp.com` (les aperçus Vercel, par exemple) demande aux moteurs de recherche de ne pas l'indexer. La règle est dans `next.config.ts`.

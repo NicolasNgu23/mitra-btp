@@ -21,6 +21,12 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
+      {
+        // Tout ce qui n'est pas servi par le vrai domaine (aperçus Vercel) reste hors de Google.
+        source: "/:path*",
+        missing: [{ type: "host", value: "(www\\.)?mitra-btp\\.com" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
     ];
   },
 };
