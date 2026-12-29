@@ -6,13 +6,17 @@ import { useInView } from "@/lib/useInView";
 export default function RisingWords({ text }: { text: string }) {
   const { ref, isInView } = useInView<HTMLSpanElement>();
 
+  const words = text.split(" ");
+  // Un long texte est en place en une seconde au plus tard après son premier mot.
+  const step = Math.min(60, 1000 / words.length);
+
   return (
     <span ref={ref} data-in-view={isInView}>
-      {text.split(" ").map((word, index) => (
+      {words.map((word, index) => (
         <span key={index}>
           {index > 0 && " "}
           <span className="rising-word">
-            <span style={{ transitionDelay: `${index * 60}ms` }}>{word}</span>
+            <span style={{ transitionDelay: `${Math.round(index * step)}ms` }}>{word}</span>
           </span>
         </span>
       ))}

@@ -71,7 +71,10 @@ test("le logo géant rétrécit jusqu'à prendre la place de celui de l'en-tête
 
   await expect(root).toHaveAttribute("data-hero", "top");
   await expect(small).toBeHidden();
-  await page.evaluate(() => Promise.all(document.getAnimations().map(({ finished }) => finished)));
+  // Seulement celles de l'accueil, le bandeau de logos ne finit jamais.
+  await page
+    .locator("[data-hero-section]")
+    .evaluate((hero) => Promise.all(hero.getAnimations({ subtree: true }).map(({ finished }) => finished)));
   const fullWidth = (await large.boundingBox())!.width;
 
   await page.evaluate(() => window.scrollTo({ top: 200, behavior: "instant" }));

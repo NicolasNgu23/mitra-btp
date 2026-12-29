@@ -1,10 +1,10 @@
-import Image from "next/image";
 import ButtonLink from "@/components/ButtonLink";
+import ClientLogos from "@/components/ClientLogos";
 import Gallery from "@/components/Gallery";
 import Hero from "@/components/Hero";
 import ProjectList from "@/components/ProjectList";
 import RisingWords from "@/components/RisingWords";
-import { clients, projects, testimonial } from "@/data/projects";
+import { projects, testimonial } from "@/data/projects";
 import { SITE_URL, site } from "@/data/site";
 
 const structuredData = {
@@ -26,34 +26,17 @@ export default function HomePage() {
 
       <Hero />
 
-      <section id="entreprise" className="py-20 lg:py-28">
-        <div className="container-page grid gap-12 lg:grid-cols-2">
-          <div>
-            <h2 className="text-title">De père en fils depuis 25 ans</h2>
-            <p className="mt-4 max-w-[56ch] text-body text-muted">
-              Mitra BTP est une entreprise familiale. Nous posons du carrelage, de la faïence et des sols PVC, d’une
-              salle de bain chez un particulier à 4 500 m² de sols dans un programme neuf.
-            </p>
-            <div className="mt-8 flex">
-              <ButtonLink href="/contact">Demander un devis</ButtonLink>
-            </div>
-          </div>
-          <figure>
-            <blockquote className="text-title font-[450]">« {testimonial.quote} »</blockquote>
-            <figcaption className="mt-4 text-body text-muted">
-              {testimonial.author}, {testimonial.role}
-            </figcaption>
-          </figure>
+      <section id="entreprise" className="py-20 lg:py-34">
+        <div className="container-inset md:text-center">
+          <h2 className="mx-auto max-w-[13em] text-opening font-medium">
+            <RisingWords text="De père en fils depuis 25 ans" />
+          </h2>
+          <p className="mx-auto mt-7 max-w-[35em] text-balance text-intro">
+            <RisingWords text={"Mitra BTP est une entreprise familiale. Nous posons du carrelage, de la faïence et des sols PVC, d’une salle de bain chez un particulier à 4\u00a0500\u00a0m² de sols dans un programme neuf."} />
+          </p>
         </div>
-        <div className="container-page mt-16">
-          <h3 className="text-body text-muted">Nous avons travaillé sur des chantiers de</h3>
-          <ul className="mt-4 flex flex-wrap items-center gap-x-12 gap-y-6">
-            {clients.map(({ name, logo, height }) => (
-              <li key={name}>
-                <Image src={logo} alt={name} style={{ height, width: "auto" }} />
-              </li>
-            ))}
-          </ul>
+        <div className="mt-20 lg:mt-34">
+          <ClientLogos />
         </div>
       </section>
 
@@ -81,6 +64,15 @@ export default function HomePage() {
             </ButtonLink>
           </div>
         </div>
+      </section>
+
+      <section className="container-inset py-20 lg:py-34">
+        <figure className="md:text-center">
+          <blockquote className="mx-auto max-w-[20em] text-balance text-title font-[450]">« {testimonial.quote} »</blockquote>
+          <figcaption className="mt-4 text-body text-muted">
+            {testimonial.author}, {testimonial.role}
+          </figcaption>
+        </figure>
       </section>
 
       <section className="bg-accent text-white">
