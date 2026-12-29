@@ -137,26 +137,6 @@ test("un chantier fermé s'ouvre quand le clavier atteint son lien", async ({ pa
   await expect(link.locator("xpath=ancestor::li")).toHaveCSS("background-color", /18, 20, 15|0\.07/);
 });
 
-test("la comparaison se règle au clavier et au glisser", async ({ page, isMobile }) => {
-  await page.goto("/");
-  const slider = page.getByRole("slider");
-
-  await slider.focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(slider).toHaveValue("51");
-  await page.keyboard.press("Home");
-  await expect(slider).toHaveValue("0");
-
-  if (isMobile) return;
-  await slider.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
-  const box = (await slider.boundingBox())!;
-  await page.mouse.move(box.x + 20, box.y + 200);
-  await page.mouse.down();
-  await page.mouse.move(box.x + box.width * 0.75, box.y + 200, { steps: 5 });
-  await page.mouse.up();
-  expect(Number(await slider.inputValue())).toBeGreaterThan(70);
-});
-
 test("les photos s'agrandissent, défilent et se ferment de trois façons", async ({ page }) => {
   await page.goto("/");
   const firstPhoto = page.getByRole("button", { name: "Agrandir la photo, Hall d’entrée à Romainville" });

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import BeforeAfter from "@/components/BeforeAfter";
 import ButtonLink from "@/components/ButtonLink";
 import Gallery from "@/components/Gallery";
 import Hero from "@/components/Hero";
@@ -27,48 +26,7 @@ export default function HomePage() {
 
       <Hero />
 
-      <section className="container-page grid gap-8 py-20 lg:grid-cols-2 lg:gap-12 lg:py-28">
-        <div className="lg:order-2">
-          <p className="max-w-[24ch] text-hero font-[450]">
-            Carrelage, faïence et sols PVC pour les promoteurs, les entreprises générales et les particuliers.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="/contact">Demander un devis</ButtonLink>
-            <ButtonLink href="#chantiers" variant="secondary">
-              Voir les chantiers
-            </ButtonLink>
-          </div>
-        </div>
-        <BeforeAfter />
-      </section>
-
-      <section id="chantiers" className="container-inset py-20 lg:py-28">
-        <div className="mb-14 grid gap-6 md:grid-cols-[28%_1fr] lg:mb-26">
-          <h2 className="text-label md:pt-1">
-            <RisingWords text="Nos chantiers" />
-          </h2>
-          <p className="max-w-[34em] text-intro">
-            <RisingWords text="Nous posons les sols de programmes de logements en Île-de-France, et nous avons aussi mené des chantiers d’électricité." />
-          </p>
-        </div>
-        <ProjectList projects={projects} />
-      </section>
-
-      <section id="realisations" className="rounded-t-[32px] bg-night py-20 text-white md:rounded-t-[72px] lg:py-34">
-        <div className="container-inset">
-          <h2 className="mb-10 text-display lg:mb-26">
-            <RisingWords text="Nos réalisations" />
-          </h2>
-          <Gallery />
-          <div className="mt-14 grid sm:justify-center lg:mt-26">
-            <ButtonLink href="/contact" variant="outline">
-              Demander un devis
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
-
-      <section id="entreprise" className="bg-surface py-20 lg:py-28">
+      <section id="entreprise" className="py-20 lg:py-28">
         <div className="container-page grid gap-12 lg:grid-cols-2">
           <div>
             <h2 className="text-title">De père en fils depuis 25 ans</h2>
@@ -76,6 +34,9 @@ export default function HomePage() {
               Mitra BTP est une entreprise familiale. Nous posons du carrelage, de la faïence et des sols PVC, d’une
               salle de bain chez un particulier à 4 500 m² de sols dans un programme neuf.
             </p>
+            <div className="mt-8 flex">
+              <ButtonLink href="/contact">Demander un devis</ButtonLink>
+            </div>
           </div>
           <figure>
             <blockquote className="text-title font-[450]">« {testimonial.quote} »</blockquote>
@@ -93,6 +54,32 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section id="chantiers" className="container-inset py-20 lg:py-28">
+        <div className="mb-14 grid gap-6 md:grid-cols-[36%_1fr] md:gap-8 lg:mb-26">
+          <h2 className="text-title">
+            <RisingWords text="Nos chantiers" />
+          </h2>
+          <p className="max-w-[34em] text-intro md:pt-2">
+            <RisingWords text="Nous posons les sols de programmes de logements en Île-de-France, et nous avons aussi mené des chantiers d’électricité." />
+          </p>
+        </div>
+        <ProjectList projects={projects} />
+      </section>
+
+      <section id="realisations" className="rounded-t-[32px] bg-night py-20 text-white md:rounded-t-[72px] lg:py-34">
+        <div className="container-inset">
+          <h2 className="mb-10 text-display lg:mb-26">
+            <RisingWords text="Nos réalisations" />
+          </h2>
+          <Gallery />
+          <div className="mt-14 grid sm:justify-center lg:mt-26">
+            <ButtonLink href="/contact" variant="outline">
+              Demander un devis
+            </ButtonLink>
+          </div>
         </div>
       </section>
 

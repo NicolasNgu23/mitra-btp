@@ -37,7 +37,7 @@ export const company: {
 export const isLegalNoticeComplete = Object.values(company).every((value) => value !== null);
 
 export const navigation = [
+  { label: "L’entreprise", href: "/#entreprise" },
   { label: "Chantiers", href: "/#chantiers" },
   { label: "Réalisations", href: "/#realisations" },
-  { label: "L’entreprise", href: "/#entreprise" },
 ];

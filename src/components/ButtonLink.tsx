@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 
 const variants = {
   primary: "bg-accent text-white hover:bg-accent-strong",
-  secondary: "bg-surface text-ink shadow-ring hover:shadow-ring-strong",
   outline: "text-white shadow-[0_0_0_1px_rgb(255_255_255/0.4)] hover:bg-white hover:text-ink focus-visible:outline-white",
   inverted: "bg-white text-accent hover:bg-white/90",
 };

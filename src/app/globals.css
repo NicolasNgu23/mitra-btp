@@ -30,9 +30,6 @@
   --text-title: clamp(32px, 3vw, 44px);
   --text-title--line-height: 1.2;
   --text-title--letter-spacing: -0.035em;
-  --text-hero: clamp(28px, 3vw, 44px);
-  --text-hero--line-height: 1.3;
-  --text-hero--letter-spacing: -0.035em;
 
   /* Tailles relevées sur cuberto.com, pour les chantiers et les réalisations. */
   --text-intro: clamp(20px, 1.6vw, 26px);
@@ -55,12 +52,6 @@
 
 :root {
   --page-margin: clamp(16px, 3vw, 64px);
-}
-
-@property --split {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 50;
 }
 
 @property --opening {
@@ -110,18 +101,8 @@
     scroll-behavior: smooth;
   }
 
-  .split-intro {
-    animation: split-intro 900ms var(--ease-out) 200ms backwards;
-  }
-
   dialog.modal[open] {
     animation: modal-in 220ms var(--ease-out);
-  }
-}
-
-@keyframes split-intro {
-  from {
-    --split: 88;
   }
 }
 
@@ -169,27 +150,6 @@ dialog.modal::backdrop {
     &:active {
       transform: none;
     }
-  }
-}
-
-.split-range {
-  appearance: none;
-  margin: 0;
-  background: transparent;
-  cursor: ew-resize;
-  opacity: 0;
-  touch-action: pan-y;
-
-  &::-webkit-slider-thumb {
-    appearance: none;
-    width: 40px;
-    height: 100%;
-  }
-
-  &::-moz-range-thumb {
-    width: 40px;
-    height: 100%;
-    border: 0;
   }
 }
 
@@ -315,21 +275,24 @@ dialog.modal::backdrop {
 
 /* `--opening` va de 0 (fermée, claire) à 1 (ouverte, sombre). Le défilement la règle, ou `data-open` sur téléphone. */
 .project-card {
-  --eased: calc(1 - (1 - var(--opening)) * (1 - var(--opening)));
+  --eased: calc(1 - (1 - var(--opening)) * (1 - var(--opening)) * (1 - var(--opening)));
+  /* Le texte bascule vite au clair, pour ne jamais se fondre dans le gris du passage. */
+  --text-mix: clamp(0, (var(--opening) - 0.1) * 8, 1);
   background: color-mix(in srgb, var(--color-night) calc(var(--eased) * 100%), var(--color-idle));
-  color: color-mix(in srgb, white calc(var(--eased) * 100%), var(--color-ink));
+  color: color-mix(in srgb, white calc(var(--text-mix) * 100%), var(--color-ink));
 }
 
+/* La photo remplit la carte, assombrie du côté du texte et derrière le numéro. */
 .project-visual {
-  opacity: var(--opening);
-  mask-image: linear-gradient(to right, transparent, black 80%);
+  opacity: var(--eased);
 
-  /* Garde le numéro lisible sur une photo claire. */
   &::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom left, rgb(18 20 15 / 0.85), transparent 45%);
+    background:
+      linear-gradient(to bottom left, rgb(18 20 15 / 0.7), transparent 30%),
+      linear-gradient(to right, rgb(18 20 15 / 0.94), rgb(18 20 15 / 0.86) 42%, rgb(18 20 15 / 0.3) 72%, rgb(18 20 15 / 0.1));
   }
 }
 
@@ -355,9 +318,8 @@ dialog.modal::backdrop {
     }
   }
 
-  .project-visual {
-    top: 45%;
-    mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.5));
+  .project-visual::after {
+    background: linear-gradient(rgb(18 20 15 / 0.85), rgb(18 20 15 / 0.65));
   }
 
   .project-panel {
