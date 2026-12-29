@@ -35,7 +35,7 @@ export default function HomePage() {
             <RisingWords text={"Nous posons du carrelage, de la faïence et des sols PVC, chez un particulier comme sur un programme de 146\u00a0studios."} />
           </p>
         </div>
-        <div className="mt-20 lg:mt-34">
+        <div className="mt-16 lg:mt-20">
           <ClientLogos />
         </div>
       </section>

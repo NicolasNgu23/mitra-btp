@@ -2,13 +2,13 @@ import type { StaticImageData } from "next/image";
 import clamart from "@/images/chantier-clamart.jpg";
 import crespieres from "@/images/chantier-crespieres.jpg";
 import parkings from "@/images/chantier-parkings.jpg";
-import romainville from "@/images/chantier-romainville.jpg";
-import trappes from "@/images/chantier-trappes.jpg";
 import atland from "@/images/client-atland.png";
 import bouygues from "@/images/client-bouygues-immobilier.png";
 import nexity from "@/images/client-nexity.png";
 import parisOuest from "@/images/client-paris-ouest.png";
 import saemes from "@/images/client-saemes.png";
+import hallRomainville from "@/images/hall-romainville.jpg";
+import hallTrappes from "@/images/hall-trappes.jpg";
 
 export type Project = {
   title: string;
@@ -26,8 +26,8 @@ export const projects: Project[] = [
     client: "Nexity",
     description: "Pose des sols durs de 79 logements, répartis dans 3 bâtiments.",
     surface: { value: "1 300 m²", label: "de carrelage" },
-    image: trappes,
-    alt: "Immeubles clairs du programme Trappes Focus vus depuis la rue",
+    image: hallTrappes,
+    alt: "Sol du hall d’entrée de Trappes en grands carreaux gris",
     link: {
       label: "Voir le programme de Trappes",
       href: "https://www.nexity.fr/neuf/0038__35033_01",
@@ -51,8 +51,8 @@ export const projects: Project[] = [
     description:
       "Pose des sols de 146 studios et espaces de vie d’artistes.",
     surface: { value: "4 000 m²", label: "de PVC et 500 m² de carrelage" },
-    image: romainville,
-    alt: "Vue aérienne du quartier de l’Horloge à Romainville",
+    image: hallRomainville,
+    alt: "Sol du hall de Romainville en grands carreaux gris foncé aux joints clairs",
     link: {
       label: "Voir le quartier de Romainville",
       href: "https://www.ville-romainville.fr/1073-zac-de-l-horloge.htm",

@@ -9,10 +9,10 @@ const strip = Array.from({ length: COPIES * 2 }, () => clients).flat();
 export default function ClientLogos() {
   return (
     <div>
-      <h3 className="container-inset text-display">
+      <h3 className="container-inset text-intro md:text-center">
         <RisingWords text="Nous avons travaillé avec" />
       </h3>
-      <div className="client-logos mt-10 overflow-hidden lg:mt-14">
+      <div className="client-logos mt-8 overflow-hidden lg:mt-10">
         <ul className="flex w-max items-center">
           {strip.map(({ name, logo, height }, index) => {
             const isCopy = index >= clients.length;
