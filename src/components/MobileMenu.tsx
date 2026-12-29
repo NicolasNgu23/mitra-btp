@@ -12,7 +12,7 @@ export default function MobileMenu() {
   const close = () => setIsOpen(false);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         aria-label="Ouvrir le menu"
@@ -20,13 +20,13 @@ export default function MobileMenu() {
         onClick={() => setIsOpen(true)}
         className="press -mr-2 grid size-10 place-items-center rounded-lg hover:bg-current/10"
       >
-        <Menu size={20} strokeWidth={1.5} aria-hidden />
+        <Menu size={24} strokeWidth={1.5} aria-hidden />
       </button>
       {isOpen && (
         <Modal label="Menu" onClose={close} className="mx-auto mt-2 mb-auto w-[calc(100vw-16px)] max-w-none">
           <nav aria-label="Menu" className="flex flex-col p-4" onClick={close}>
             {navigation.map(({ label, href }) => (
-              <Link key={href} href={href} className="flex h-12 items-center text-heading">
+              <Link key={href} href={href} className="flex h-14 items-center text-title">
                 {label}
               </Link>
             ))}

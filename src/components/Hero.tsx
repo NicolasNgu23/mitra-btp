@@ -77,7 +77,7 @@ export default function Hero() {
         <div className="hero-shade absolute inset-0" />
       </div>
       <div className="container-page relative h-full">
-        <h1 className="hero-title max-w-[17ch] pt-4 text-heading text-white md:max-w-none md:pt-20 lg:max-w-[14em] lg:pt-4 lg:text-title">
+        <h1 className="hero-title max-w-[calc(100%-56px)] pt-4 text-title text-white sm:max-w-[14em]">
           Carreleurs et poseurs de sols en Île-de-France
         </h1>
       </div>

@@ -35,7 +35,7 @@ export default function Gallery() {
                 sizes={index === 0 ? "(min-width: 768px) 400px, 100vw" : "(min-width: 768px) 400px, 50vw"}
                 className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
               />
-              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent px-3 pt-12 pb-3 text-left text-body font-medium text-white md:px-4 md:pb-4">
+              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent px-3 pt-12 pb-3 text-left text-body text-white md:px-4 md:pb-4">
                 {title}
               </span>
             </button>
@@ -68,7 +68,7 @@ export default function Gallery() {
           </div>
           <div className="flex min-h-24 items-center gap-4 p-4">
             <div aria-live="polite" className="min-w-0 flex-1 text-body">
-              <p className="font-medium">{openPhoto.title}</p>
+              <p className="text-ink">{openPhoto.title}</p>
               <p className="text-muted">{openPhoto.description}</p>
             </div>
             <div className="flex gap-2">

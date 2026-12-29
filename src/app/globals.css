@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
 
   --color-page: #fbfbf8;
   --color-surface: #ffffff;
@@ -12,21 +12,25 @@
   --color-danger: #a3271b;
 
   --text-*: initial;
-  --text-small: 12px;
-  --text-small--line-height: 16px;
-  --text-small--letter-spacing: 0;
-  --text-body: 14px;
-  --text-body--line-height: 20px;
-  --text-body--letter-spacing: -0.005em;
-  --text-heading: 21px;
-  --text-heading--line-height: 28px;
-  --text-heading--letter-spacing: -0.012em;
-  --text-title: 32px;
-  --text-title--line-height: 36px;
-  --text-title--letter-spacing: -0.02em;
-  --text-hero: clamp(32px, 20px + 3.2vw, 56px);
-  --text-hero--line-height: 1.08;
-  --text-hero--letter-spacing: -0.025em;
+  /* Resserrement qui rapproche Instrument Sans de Hendriz, la police de tilesuite.lu. */
+  --text-small: clamp(14px, 1vw, 16px);
+  --text-small--line-height: 1.45;
+  --text-small--letter-spacing: -0.01em;
+  --text-label: clamp(16px, 1.2vw, 18px);
+  --text-label--line-height: 24px;
+  --text-label--letter-spacing: -0.02em;
+  --text-body: clamp(18px, 1.4vw, 20px);
+  --text-body--line-height: 1.45;
+  --text-body--letter-spacing: -0.025em;
+  --text-heading: clamp(28px, 2vw, 34px);
+  --text-heading--line-height: 1.3;
+  --text-heading--letter-spacing: -0.035em;
+  --text-title: clamp(32px, 3vw, 44px);
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.035em;
+  --text-hero: clamp(28px, 3vw, 44px);
+  --text-hero--line-height: 1.3;
+  --text-hero--letter-spacing: -0.035em;
 
   --shadow-ring: 0 0 0 1px rgb(26 28 23 / 0.1);
   --shadow-ring-strong: 0 0 0 1px rgb(26 28 23 / 0.22);
@@ -50,7 +54,7 @@
   html {
     background: var(--color-page);
     color: var(--color-ink);
-    font-optical-sizing: auto;
+    font-weight: 500;
     /* L'en-tête collant fait 64 px, les titres visés par une ancre restent visibles dessous. */
     scroll-padding-top: 88px;
   }
@@ -63,7 +67,7 @@
   h1,
   h2,
   h3 {
-    font-weight: 500;
+    font-weight: 450;
     text-wrap: balance;
   }
 

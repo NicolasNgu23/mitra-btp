@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { SITE_URL, site } from "@/data/site";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], axes: ["opsz"] });
+const instrumentSans = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -21,7 +21,7 @@ export const viewport: Viewport = { themeColor: "#fbfbf8" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" data-scroll-behavior="smooth" className={`${inter.variable} antialiased`}>
+    <html lang="fr" data-scroll-behavior="smooth" className={`${instrumentSans.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#contenu"

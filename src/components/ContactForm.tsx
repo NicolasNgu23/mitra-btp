@@ -89,7 +89,7 @@ export default function ContactForm() {
         <button
           type="submit"
           aria-disabled={status === "sending"}
-          className="press h-12 w-full rounded-lg bg-accent px-6 text-body font-medium text-white hover:bg-accent-strong aria-disabled:opacity-70 sm:w-auto"
+          className="press h-12 w-full rounded-lg bg-accent px-6 text-label text-white hover:bg-accent-strong aria-disabled:opacity-70 sm:w-auto"
         >
           {status === "sending" ? "Envoi en cours…" : "Envoyer ma demande"}
         </button>

@@ -6,7 +6,7 @@ export default function ProjectRow({ project }: { project: Project }) {
   const { title, client, description, image, alt, link, surface } = project;
 
   return (
-    <li className="grid gap-4 md:grid-cols-[280px_1fr_auto] md:items-center md:gap-8">
+    <li className="grid gap-4 md:grid-cols-[280px_1fr] md:gap-x-8 lg:grid-cols-[280px_1fr_auto] lg:items-center">
       <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-ink/10">
         <Image src={image} alt={alt} fill sizes="(min-width: 768px) 280px, 100vw" className="object-cover" />
       </div>
@@ -18,7 +18,7 @@ export default function ProjectRow({ project }: { project: Project }) {
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-1 inline-flex min-h-10 items-center gap-1 text-body font-medium text-accent underline-offset-4 hover:underline"
+          className="mt-1 inline-flex min-h-10 items-center gap-1 text-body text-accent underline-offset-4 hover:underline"
         >
           {link.label}
           <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden />
@@ -26,8 +26,8 @@ export default function ProjectRow({ project }: { project: Project }) {
         </a>
       </div>
       {surface && (
-        <p className="flex items-baseline gap-2 md:block md:w-44 md:text-right">
-          <span className="block text-heading font-medium whitespace-nowrap tabular-nums md:text-title">{surface.value}</span>{" "}
+        <p className="flex items-baseline gap-2 md:max-lg:col-start-2 lg:block lg:w-52 lg:text-right">
+          <span className="block text-heading font-[450] whitespace-nowrap tabular-nums lg:text-title">{surface.value}</span>{" "}
           <span className="text-body text-muted">{surface.label}</span>
         </p>
       )}

@@ -18,6 +18,12 @@ for (const { path, heading } of pages) {
       await page.setViewportSize({ width, height: 800 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width} px`).toBeLessThanOrEqual(width);
     }
+    if (path === "/") {
+      // Sur la photo, axe prend le fond de la page pour celui de l'en-tête : on contrôle l'en-tête une fois plein.
+      await page.evaluate(() => window.scrollTo({ top: window.innerHeight, behavior: "instant" }));
+      await expect(page.locator(".site-header")).toHaveCSS("background-color", "rgb(251, 251, 248)");
+      await expect(page.locator(".site-header")).toHaveCSS("color", "rgb(26, 28, 23)");
+    }
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map(({ id, nodes }) => `${id} ${nodes[0]?.html}`)).toEqual([]);
   });

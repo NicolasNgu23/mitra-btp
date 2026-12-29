@@ -17,7 +17,7 @@ export default function ContactPage() {
           sera.
         </p>
         {(company.phone || company.email) && (
-          <ul className="mt-8 text-body font-medium">
+          <ul className="mt-8 text-body">
             {company.phone && (
               <li>
                 <a href={`tel:${company.phone.replace(/[^\d+]/g, "")}`} className="flex h-10 items-center text-accent">

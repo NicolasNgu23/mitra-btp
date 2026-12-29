@@ -23,7 +23,7 @@ export default function ButtonLink({ href, children, variant = "primary", size =
   return (
     <Link
       href={href}
-      className={`press inline-flex shrink-0 items-center justify-center rounded-lg text-body font-medium whitespace-nowrap ${variants[variant]} ${sizes[size]}`}
+      className={`press inline-flex shrink-0 items-center justify-center rounded-lg text-label whitespace-nowrap ${variants[variant]} ${sizes[size]}`}
     >
       {children}
     </Link>

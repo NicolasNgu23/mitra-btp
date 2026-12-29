@@ -29,7 +29,7 @@ export default function HomePage() {
 
       <section className="container-page grid gap-8 py-20 lg:grid-cols-2 lg:gap-12 lg:py-28">
         <div className="lg:order-2">
-          <p className="max-w-[24ch] text-hero">
+          <p className="max-w-[24ch] text-hero font-[450]">
             Carrelage, faïence et sols PVC pour les promoteurs, les entreprises générales et les particuliers.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -66,7 +66,7 @@ export default function HomePage() {
             </p>
           </div>
           <figure>
-            <blockquote className="text-title">« {testimonial.quote} »</blockquote>
+            <blockquote className="text-title font-[450]">« {testimonial.quote} »</blockquote>
             <figcaption className="mt-4 text-body text-muted">
               {testimonial.author}, {testimonial.role}
             </figcaption>
