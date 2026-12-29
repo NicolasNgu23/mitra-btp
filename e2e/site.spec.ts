@@ -16,7 +16,9 @@ for (const { path, heading } of pages) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText([heading]);
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 800 });
-      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width} px`).toBeLessThanOrEqual(width);
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.scrollWidth), `${width} px`)
+        .toBeLessThanOrEqual(width);
     }
     if (path === "/") {
       // Sur la photo, axe prend le fond de la page pour celui de l'en-tête : on contrôle l'en-tête une fois plein.
@@ -92,6 +94,47 @@ test("le logo géant rétrécit jusqu'à prendre la place de celui de l'en-tête
 
   await page.goto("/contact");
   await expect(small).toBeVisible();
+});
+
+test("les chantiers s'ouvrent au défilement, ou au toucher sur téléphone", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const card = page.getByRole("listitem").filter({ hasText: "Crespières Château" });
+  const link = card.getByRole("link", { name: "Voir la résidence de Crespières" });
+  const list = page.locator("#chantiers");
+
+  if (isMobile) {
+    const toggle = card.getByRole("button", { name: "Crespières Château" });
+    await expect(link).toBeHidden();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(link).toBeVisible();
+    await toggle.click();
+    await expect(link).toBeHidden();
+    return;
+  }
+
+  const placeAt = (share: number) =>
+    card.evaluate((element, target) => {
+      const top = element.getBoundingClientRect().top - window.innerHeight * target;
+      window.scrollBy({ top, behavior: "instant" });
+    }, share);
+  await placeAt(0.9);
+  await expect.poll(async () => (await card.boundingBox())!.height).toBeLessThan(180);
+  const listHeight = (await list.boundingBox())!.height;
+  await placeAt(0.2);
+  await expect.poll(async () => (await card.boundingBox())!.height).toBeGreaterThan(260);
+  await expect(link).toBeInViewport();
+  expect((await list.boundingBox())!.height).toBe(listHeight);
+});
+
+test("un chantier fermé s'ouvre quand le clavier atteint son lien", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Sur téléphone, le lien d'une carte fermée est hors du parcours clavier.");
+  await page.goto("/");
+  const link = page.getByRole("link", { name: "Voir le quartier de Clamart" });
+
+  await link.focus();
+  await expect(link).toBeInViewport();
+  await expect(link.locator("xpath=ancestor::li")).toHaveCSS("background-color", /18, 20, 15|0\.07/);
 });
 
 test("la comparaison se règle au clavier et au glisser", async ({ page, isMobile }) => {

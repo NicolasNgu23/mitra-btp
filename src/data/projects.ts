@@ -20,12 +20,12 @@ export type Project = {
   surface?: { value: string; label: string };
 };
 
-export const flooringProjects: Project[] = [
+export const projects: Project[] = [
   {
     title: "Trappes Focus",
     client: "Nexity",
-    description: "Lot sols durs d’un programme de 79 logements répartis sur 3 bâtiments.",
-    surface: { value: "1 300 m²", label: "de carrelage" },
+    description: "Lot sols durs d’un programme de 79 logements répartis sur 3 bâtiments.",
+    surface: { value: "1 300 m²", label: "de carrelage" },
     image: trappes,
     alt: "Immeubles clairs du programme Trappes Focus vus depuis la rue",
     link: {
@@ -37,7 +37,7 @@ export const flooringProjects: Project[] = [
     title: "Crespières Château",
     client: "Atland Résidentiel",
     description: "Pose des sols durs de la résidence, dans les Yvelines.",
-    surface: { value: "2 000 m²", label: "de carrelage" },
+    surface: { value: "2 000 m²", label: "de carrelage" },
     image: crespieres,
     alt: "Résidence blanche de Crespières et son jardin, image du programme",
     link: {
@@ -49,8 +49,8 @@ export const flooringProjects: Project[] = [
     title: "Romainville Fareva",
     client: "Paris Ouest Construction",
     description:
-      "Sols de 146 studios et espaces de vie d’artistes, dont 4 000 m² de PVC et 500 m² de carrelage.",
-    surface: { value: "4 500 m²", label: "de PVC et de carrelage" },
+      "Sols de 146 studios et espaces de vie d’artistes, dont 4 000 m² de PVC et 500 m² de carrelage.",
+    surface: { value: "4 500 m²", label: "de PVC et de carrelage" },
     image: romainville,
     alt: "Vue aérienne du quartier de l’Horloge à Romainville",
     link: {
@@ -58,9 +58,6 @@ export const flooringProjects: Project[] = [
       href: "https://www.ville-romainville.fr/1073-zac-de-l-horloge.htm",
     },
   },
-];
-
-export const electricalProjects: Project[] = [
   {
     title: "Parkings haussmanniens à Paris",
     client: "Saemes",
@@ -75,7 +72,7 @@ export const electricalProjects: Project[] = [
   {
     title: "Quartier de la gare à Clamart",
     client: "Bouygues Immobilier",
-    description: "Installation électrique complète d’un programme de 123 logements.",
+    description: "Installation électrique complète d’un programme de 123 logements.",
     image: clamart,
     alt: "Immeubles du quartier de la gare à Clamart, image du programme",
     link: {

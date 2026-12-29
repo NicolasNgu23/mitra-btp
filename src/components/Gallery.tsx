@@ -3,11 +3,14 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
+import GalleryCard from "@/components/GalleryCard";
 import Modal from "@/components/Modal";
 import { gallery } from "@/data/gallery";
 
 const arrowButton =
   "press grid size-10 shrink-0 place-items-center rounded-lg shadow-ring hover:shadow-ring-strong";
+
+const columns = [0, 1].map((column) => gallery.filter((_, index) => index % 2 === column));
 
 export default function Gallery() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -18,30 +21,20 @@ export default function Gallery() {
 
   return (
     <>
-      {/* Les photos se posent comme des carreaux, avec un joint de 4 px. */}
-      <ul className="grid grid-cols-2 gap-1 overflow-hidden rounded-2xl md:grid-cols-3">
-        {gallery.map(({ image, title, alt }, index) => (
-          <li key={title} className={index === 0 ? "max-md:col-span-2 md:row-span-2" : ""}>
-            <button
-              type="button"
-              onClick={() => setOpenIndex(index)}
-              aria-label={`Agrandir la photo, ${title}`}
-              className={`group relative block size-full overflow-hidden bg-ink/10 -outline-offset-4 focus-visible:outline-white ${index === 0 ? "aspect-[4/3] md:aspect-auto md:min-h-full" : "aspect-square sm:aspect-[4/3]"}`}
-            >
-              <Image
-                src={image}
-                alt={alt}
-                fill
-                sizes={index === 0 ? "(min-width: 768px) 400px, 100vw" : "(min-width: 768px) 400px, 50vw"}
-                className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+      {/* Deux colonnes décalées, comme « Selected work » de cuberto.com. */}
+      <div className="grid gap-14 md:grid-cols-[repeat(2,minmax(0,500px))] md:justify-between md:gap-x-10 lg:gap-x-22">
+        {columns.map((photos, column) => (
+          <ul key={column} className={`grid auto-rows-min gap-14 md:gap-22 ${column === 1 ? "md:mt-34" : ""}`}>
+            {photos.map((photo) => (
+              <GalleryCard
+                key={photo.title}
+                photo={photo}
+                onOpen={() => setOpenIndex(gallery.indexOf(photo))}
               />
-              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent px-3 pt-12 pb-3 text-left text-body text-white md:px-4 md:pb-4">
-                {title}
-              </span>
-            </button>
-          </li>
+            ))}
+          </ul>
         ))}
-      </ul>
+      </div>
 
       {openPhoto && openIndex !== null && (
         <Modal

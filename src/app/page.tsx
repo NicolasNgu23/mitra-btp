@@ -4,8 +4,8 @@ import ButtonLink from "@/components/ButtonLink";
 import Gallery from "@/components/Gallery";
 import Hero from "@/components/Hero";
 import ProjectList from "@/components/ProjectList";
-import SectionHeading from "@/components/SectionHeading";
-import { clients, electricalProjects, flooringProjects, testimonial } from "@/data/projects";
+import RisingWords from "@/components/RisingWords";
+import { clients, projects, testimonial } from "@/data/projects";
 import { SITE_URL, site } from "@/data/site";
 
 const structuredData = {
@@ -42,17 +42,29 @@ export default function HomePage() {
         <BeforeAfter />
       </section>
 
-      <section id="realisations" className="container-page pb-20 lg:pb-28">
-        <SectionHeading title="Nos réalisations" intro="Salles de bain, cuisines, halls et locaux techniques." />
-        <Gallery />
+      <section id="chantiers" className="container-inset py-20 lg:py-28">
+        <div className="mb-14 grid gap-6 md:grid-cols-[28%_1fr] lg:mb-26">
+          <h2 className="text-label md:pt-1">
+            <RisingWords text="Nos chantiers" />
+          </h2>
+          <p className="max-w-[34em] text-intro">
+            <RisingWords text="Nous posons les sols de programmes de logements en Île-de-France, et nous avons aussi mené des chantiers d’électricité." />
+          </p>
+        </div>
+        <ProjectList projects={projects} />
       </section>
 
-      <section id="chantiers" className="container-page pb-20 lg:pb-28">
-        <SectionHeading title="Nos chantiers" intro="Des programmes de logements où nous avons posé les sols." />
-        <ProjectList projects={flooringProjects} />
-        <div className="mt-20">
-          <SectionHeading title="Aussi en électricité" intro="Éclairage de parkings et installation complète de logements." />
-          <ProjectList projects={electricalProjects} />
+      <section id="realisations" className="rounded-t-[32px] bg-night py-20 text-white md:rounded-t-[72px] lg:py-34">
+        <div className="container-inset">
+          <h2 className="mb-10 text-display lg:mb-26">
+            <RisingWords text="Nos réalisations" />
+          </h2>
+          <Gallery />
+          <div className="mt-14 grid sm:justify-center lg:mt-26">
+            <ButtonLink href="/contact" variant="outline">
+              Demander un devis
+            </ButtonLink>
+          </div>
         </div>
       </section>
 
@@ -62,11 +74,11 @@ export default function HomePage() {
             <h2 className="text-title">De père en fils depuis 25 ans</h2>
             <p className="mt-4 max-w-[56ch] text-body text-muted">
               Mitra BTP est une entreprise familiale. Nous posons du carrelage, de la faïence et des sols PVC, d’une
-              salle de bain chez un particulier à 4 500 m² de sols dans un programme neuf.
+              salle de bain chez un particulier à 4 500 m² de sols dans un programme neuf.
             </p>
           </div>
           <figure>
-            <blockquote className="text-title font-[450]">« {testimonial.quote} »</blockquote>
+            <blockquote className="text-title font-[450]">« {testimonial.quote} »</blockquote>
             <figcaption className="mt-4 text-body text-muted">
               {testimonial.author}, {testimonial.role}
             </figcaption>
