@@ -18,7 +18,7 @@ export default function SiteFooter() {
   ];
 
   return (
-    <footer className="container-page flex min-h-svh flex-col justify-end bg-night pt-[20vh] pb-4 text-white">
+    <footer className="container-page flex min-h-svh flex-col justify-end pt-[20vh] pb-4">
       <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
         <div>
           <h2 className="max-w-[12em] text-display">
@@ -29,7 +29,7 @@ export default function SiteFooter() {
               <Link
                 key={href}
                 href={href}
-                className="group press inline-flex h-12 items-center gap-4 rounded-full px-6 text-label ring-1 ring-white/30 ring-inset hover:ring-white focus-visible:outline-white"
+                className="group press inline-flex h-12 items-center gap-4 rounded-full px-6 text-label ring-1 ring-ink/25 ring-inset hover:ring-ink"
               >
                 {label}
                 <MoveRight
@@ -45,7 +45,7 @@ export default function SiteFooter() {
         <ul className="grid gap-1 text-body md:mr-[8vw]">
           {links.map(({ label, href }) => (
             <li key={href} className="min-w-0 wrap-anywhere">
-              <Link href={href} className="footer-link focus-visible:outline-white">
+              <Link href={href} className="footer-link">
                 {label}
               </Link>
             </li>
@@ -58,12 +58,12 @@ export default function SiteFooter() {
       </div>
 
       <div className="mt-6 flex flex-col gap-3 text-small md:flex-row md:items-center md:justify-between">
-        <p className="text-white/70">
+        <p className="text-muted">
           © {new Date().getFullYear()} {site.name} · Île-de-France
         </p>
         <nav aria-label="Pied de page" className="flex flex-wrap gap-x-5">
           {navigation.map(({ label, href }) => (
-            <Link key={href} href={href} className="footer-link focus-visible:outline-white">
+            <Link key={href} href={href} className="footer-link">
               {label}
             </Link>
           ))}

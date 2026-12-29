@@ -410,6 +410,10 @@ dialog.modal::backdrop {
 .footer-wordmark {
   overflow: hidden;
 
+  .wordmark-trade {
+    fill: var(--color-accent);
+  }
+
   path {
     transform-box: fill-box;
     transform-origin: center;

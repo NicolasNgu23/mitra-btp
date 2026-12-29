@@ -17,6 +17,6 @@ Site vitrine en français. Commandes et emplacement du contenu dans `README.md`.
 - L'accueil reprend l'effet de tilesuite.lu. Le logo géant rétrécit au défilement jusqu'à celui de l'en-tête (`Hero`, `wordmarkAt`), Lenis donne l'inertie. La photo `sol-en-cours.jpg` est générée, ne jamais la présenter comme un chantier de l'entreprise.
 - « Nos chantiers » (`ProjectList`, `cardOpening`) reprend « What we do » de cuberto.com, et « Nos réalisations » (`Gallery`) reprend « Selected work ». La photo d'un chantier remplit sa carte, assombrie du côté du texte. Les cartes s'ouvrent au défilement, ou au toucher sous 768 px.
 - « De père en fils depuis 25 ans » reprend le haut de page de cuberto.com, et les logos clients (`ClientLogos`) le bandeau de nemo-studio-one.vercel.app.
-- Le pied de page (`SiteFooter`, `FooterWordmark`) reprend celui de nemo-studio-one.vercel.app. Les cartes de chantiers de sols montrent un sol réel du chantier quand la photo existe, jamais celui d'un autre chantier.
+- Le pied de page (`SiteFooter`, `FooterWordmark`) reprend celui de nemo-studio-one.vercel.app, sur fond clair parce que « Nos réalisations » est déjà sombre. Les cartes de chantiers de sols montrent un sol réel du chantier quand la photo existe, jamais celui d'un autre chantier.
 - Textes relus avec redaction-fondee. « Avec » un client, jamais « pour », l'entreprise a pu intervenir en sous-traitance. Pas de formulaire, le bouton de contact vient de `contactLink`.
 - Avant un push, lint, typecheck, tests, build et parcours e2e au vert.
