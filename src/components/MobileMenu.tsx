@@ -36,7 +36,7 @@ export default function MobileMenu() {
                 <Wordmark className="block w-40" />
               </Link>
             </div>
-            <nav aria-label="Menu" className="my-auto flex flex-col gap-2 py-8" onClick={close}>
+            <nav aria-label="Menu" className="mb-auto flex flex-col gap-2 pt-6 pb-8" onClick={close}>
               {navigation.map(({ label, href }) => (
                 <Link key={href} href={href} className="flex min-h-14 items-center text-display">
                   {label}
