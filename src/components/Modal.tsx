@@ -18,6 +18,8 @@ export default function Modal({ label, onClose, onKeyDown, className = "", child
   useEffect(() => {
     const dialog = dialogRef.current;
     dialog?.showModal();
+    // Sans cela, le navigateur vise le premier lien et l'encadre, même après un toucher.
+    dialog?.focus();
     return () => dialog?.close();
   }, []);
 
@@ -25,12 +27,13 @@ export default function Modal({ label, onClose, onKeyDown, className = "", child
     <dialog
       ref={dialogRef}
       aria-label={label}
+      tabIndex={-1}
       onClose={onClose}
       onKeyDown={onKeyDown}
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
-      className={`modal rounded-2xl bg-surface text-ink ${className}`}
+      className={`modal rounded-2xl bg-surface text-ink outline-none ${className}`}
     >
       <div className="relative">
         {children}

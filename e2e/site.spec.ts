@@ -63,6 +63,22 @@ test("les liens du menu amènent leur titre sous l'en-tête", async ({ page, isM
   }
 });
 
+test("le menu s'ouvre au doigt sans encadré, le clavier garde le sien", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Le menu n'existe que sur petit écran.");
+  await page.goto("/mentions-legales");
+  await page.getByRole("button", { name: "Ouvrir le menu" }).tap();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  const firstLink = menu.getByRole("link").first();
+
+  await expect(menu).toBeFocused();
+  await expect(menu).toHaveCSS("outline-style", "none");
+  await expect(firstLink).toHaveCSS("outline-style", "none");
+
+  await page.keyboard.press("Tab");
+  await expect(firstLink).toBeFocused();
+  await expect(firstLink).toHaveCSS("outline-style", "solid");
+});
+
 test("le logo géant rétrécit jusqu'à prendre la place de celui de l'en-tête", async ({ page }) => {
   await page.goto("/");
   const root = page.locator("html");
