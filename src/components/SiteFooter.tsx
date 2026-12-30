@@ -1,39 +1,26 @@
 import { MoveRight } from "lucide-react";
 import Link from "next/link";
-import ButtonLink from "@/components/ButtonLink";
 import ContactForm from "@/components/ContactForm";
 import FooterWordmark from "@/components/FooterWordmark";
 import RisingWords from "@/components/RisingWords";
-import { emailLink, navigation, phoneLink, quoteLink, site } from "@/data/site";
+import { emailLink, navigation, phoneLink, site } from "@/data/site";
 
-/** Reprise du pied de page de nemo-studio-one.vercel.app. Le formulaire n'existe que sur ordinateur, le menu du téléphone appelle ou écrit. */
+/** Reprise du pied de page de nemo-studio-one.vercel.app. */
 export default function SiteFooter() {
   const pills = [
     { label: "Voir les chantiers", href: "/#chantiers" },
     { label: "Voir les réalisations", href: "/#realisations" },
   ];
   const contacts = [phoneLink, emailLink].filter((link) => link !== null);
-  const invitation = "Un chantier à\u00a0prévoir\u00a0? Parlons-en.";
 
   return (
     <footer className="container-page flex min-h-svh flex-col justify-end pt-[20vh] pb-4 lg:pt-26">
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-        <div className="flex flex-col gap-8 lg:justify-between">
+      <div id="devis" className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="flex flex-col gap-8 max-lg:contents lg:justify-between">
           <h2 className="max-w-[12em] text-display">
-            {quoteLink ? (
-              <RisingWords text={invitation} />
-            ) : (
-              <>
-                <span className="lg:hidden">
-                  <RisingWords text={"Carrelage, faïence et sols\u00a0PVC."} />
-                </span>
-                <span className="max-lg:hidden">
-                  <RisingWords text={invitation} />
-                </span>
-              </>
-            )}
+            <RisingWords text={"Un chantier à\u00a0prévoir\u00a0? Parlons-en."} />
           </h2>
-          <div className="grid gap-8">
+          <div className="grid gap-8 max-lg:contents">
             {contacts.length > 0 && (
               <ul aria-label="Coordonnées" className="grid justify-items-start gap-1 text-heading">
                 {contacts.map(({ label, href }) => (
@@ -45,12 +32,7 @@ export default function SiteFooter() {
                 ))}
               </ul>
             )}
-            <div className="flex flex-wrap gap-2">
-              {quoteLink && (
-                <div className="grid w-full sm:w-auto lg:hidden">
-                  <ButtonLink href={quoteLink.href}>{quoteLink.label}</ButtonLink>
-                </div>
-              )}
+            <div className="flex flex-wrap gap-2 max-lg:order-last">
               {pills.map(({ label, href }) => (
                 <Link
                   key={href}
@@ -69,9 +51,7 @@ export default function SiteFooter() {
             </div>
           </div>
         </div>
-        <div id="devis" className="max-lg:hidden">
-          <ContactForm />
-        </div>
+        <ContactForm />
       </div>
 
       <div className="mt-[12vh] lg:mt-20">

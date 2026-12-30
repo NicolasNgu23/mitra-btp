@@ -173,9 +173,11 @@ test("les photos s'agrandissent, défilent et se ferment de trois façons", asyn
 
 test.describe("formulaire de devis", () => {
   test.beforeEach(async ({ page, isMobile }) => {
-    test.skip(isMobile, "Le formulaire n'existe que sur ordinateur.");
     await page.goto("/mentions-legales");
+    if (isMobile) await page.getByRole("button", { name: "Ouvrir le menu" }).tap();
     await page.getByRole("link", { name: "Demander un devis" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.getByLabel("Nom", { exact: true })).toBeInViewport();
   });
 
   const submit = (page: import("@playwright/test").Page) => page.getByRole("button", { name: "Demander un devis" }).click();

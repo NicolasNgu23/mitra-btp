@@ -37,7 +37,7 @@ export const company: {
 };
 
 /** Ces liens apparaissent dès que le téléphone ou l'email est renseigné. */
-export const { phoneLink, emailLink, quoteLink } = contactLinks(company);
+export const { phoneLink, emailLink } = contactLinks(company);
 
 export const isLegalNoticeComplete = Object.values(company).every((value) => value !== null);
 

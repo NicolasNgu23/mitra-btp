@@ -35,7 +35,7 @@ Remplir `phone` et `email` dans `src/data/site.ts` les affiche dans le pied de p
 
 ## Recevoir les demandes de devis
 
-Le formulaire du pied de page, sur ordinateur, envoie un email par [Resend](https://resend.com). Copier `.env.example` en `.env.local` et le remplir, puis ajouter les mêmes variables chez l'hébergeur. Sans elles, le formulaire affiche que la demande n'est pas partie.
+Le formulaire du pied de page envoie un email par [Resend](https://resend.com). Copier `.env.example` en `.env.local` et le remplir, puis ajouter les mêmes variables chez l'hébergeur. Sans elles, le formulaire affiche que la demande n'est pas partie.
 
 Un champ invisible écarte les robots simples. Avant la mise en ligne, ajouter une limite de requêtes sur `/api/contact` dans le pare-feu de l'hébergeur.
 

@@ -6,15 +6,15 @@ import { useState } from "react";
 import ButtonLink from "@/components/ButtonLink";
 import Modal from "@/components/Modal";
 import Wordmark from "@/components/Wordmark";
-import { emailLink, navigation, phoneLink, quoteLink, site } from "@/data/site";
+import { emailLink, navigation, phoneLink, site } from "@/data/site";
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const close = () => setIsOpen(false);
 
   const contacts = [
-    { link: phoneLink, Icon: Phone, action: "Appeler le " },
-    { link: emailLink, Icon: Mail, action: "Écrire à " },
+    { link: phoneLink, Icon: Phone, action: "Appeler le ", pending: "Téléphone à venir" },
+    { link: emailLink, Icon: Mail, action: "Écrire à ", pending: "Email à venir" },
   ];
 
   return (
@@ -43,27 +43,31 @@ export default function MobileMenu() {
                 </Link>
               ))}
             </nav>
-            {quoteLink && (
-              <div className="grid gap-6">
-                <ul aria-label="Contact" className="grid gap-1">
-                  {contacts.map(
-                    ({ link, Icon, action }) =>
-                      link && (
-                        <li key={link.href}>
-                          <a href={link.href} className="flex min-h-12 items-center gap-3 text-body">
-                            <Icon size={16} strokeWidth={1.5} aria-hidden className="shrink-0" />
-                            <span className="min-w-0 tracking-normal wrap-anywhere">
-                              <span className="sr-only">{action}</span>
-                              {link.label}
-                            </span>
-                          </a>
-                        </li>
-                      ),
-                  )}
-                </ul>
-                <ButtonLink href={quoteLink.href}>{quoteLink.label}</ButtonLink>
+            <div className="grid gap-6">
+              <ul aria-label="Contact" className="grid gap-1">
+                {contacts.map(({ link, Icon, action, pending }) => (
+                  <li key={action} className="flex min-h-12 items-center text-body">
+                    {link ? (
+                      <a href={link.href} className="flex min-h-12 grow items-center gap-3">
+                        <Icon size={16} strokeWidth={1.5} aria-hidden className="shrink-0" />
+                        <span className="min-w-0 tracking-normal wrap-anywhere">
+                          <span className="sr-only">{action}</span>
+                          {link.label}
+                        </span>
+                      </a>
+                    ) : (
+                      <span className="flex items-center gap-3 text-muted">
+                        <Icon size={16} strokeWidth={1.5} aria-hidden className="shrink-0" />
+                        {pending}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <div className="grid" onClick={close}>
+                <ButtonLink href="#devis">Demander un devis</ButtonLink>
               </div>
-            )}
+            </div>
           </div>
         </Modal>
       )}
