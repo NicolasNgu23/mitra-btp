@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="flex min-h-dvh flex-col">
         <a
           href="#contenu"
-          className="absolute top-2 left-2 z-20 -translate-y-16 rounded-lg bg-accent px-4 py-2 text-body text-white focus:translate-y-0"
+          className="absolute top-2 left-2 z-20 -translate-y-16 rounded-lg bg-accent px-4 py-2 text-body text-white opacity-0 focus:translate-y-0 focus:opacity-100"
         >
           Aller au contenu
         </a>

@@ -214,3 +214,15 @@ test.describe("formulaire de devis", () => {
     expect((await request.post("/api/contact", { data: "pas du JSON" })).status()).toBe(400);
   });
 });
+
+test("le raccourci « Aller au contenu » n'apparaît qu'au clavier", async ({ page }) => {
+  await page.goto("/");
+  const shortcut = page.getByRole("link", { name: "Aller au contenu" });
+
+  // Sur iPhone, le rebond du défilement dévoile ce qui est posé au-dessus de la page.
+  await expect(shortcut).toHaveCSS("opacity", "0");
+
+  await shortcut.focus();
+  await expect(shortcut).toHaveCSS("opacity", "1");
+  await expect(shortcut).toBeInViewport();
+});
