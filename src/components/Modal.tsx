@@ -8,11 +8,13 @@ type ModalProps = {
   onClose: () => void;
   onKeyDown?: (event: KeyboardEvent<HTMLDialogElement>) => void;
   className?: string;
+  /** Occupe toute la page au lieu de flotter dessus. */
+  isFullScreen?: boolean;
   children: ReactNode;
 };
 
 /** Le `<dialog>` natif gère Échap, le focus piégé et le retour du focus sur le bouton d'origine. */
-export default function Modal({ label, onClose, onKeyDown, className = "", children }: ModalProps) {
+export default function Modal({ label, onClose, onKeyDown, className = "", isFullScreen = false, children }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -33,7 +35,7 @@ export default function Modal({ label, onClose, onKeyDown, className = "", child
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
-      className={`modal rounded-2xl bg-surface text-ink outline-none ${className}`}
+      className={`modal text-ink outline-none ${isFullScreen ? "modal-page m-0 h-dvh max-h-none w-full max-w-none bg-page" : "rounded-2xl bg-surface"} ${className}`}
     >
       <div className="relative">
         {children}
@@ -41,9 +43,9 @@ export default function Modal({ label, onClose, onKeyDown, className = "", child
           type="button"
           aria-label="Fermer"
           onClick={() => dialogRef.current?.close()}
-          className="press absolute top-2 right-2 grid size-10 place-items-center rounded-lg bg-surface text-ink hover:bg-page"
+          className={`press absolute grid size-10 place-items-center rounded-lg text-ink ${isFullScreen ? "top-3 right-[calc(var(--page-margin)-8px)] hover:bg-idle" : "top-2 right-2 bg-surface hover:bg-page"}`}
         >
-          <X size={16} strokeWidth={1.5} aria-hidden />
+          <X size={isFullScreen ? 24 : 16} strokeWidth={1.5} aria-hidden />
         </button>
       </div>
     </dialog>

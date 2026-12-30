@@ -31,7 +31,7 @@ La première fois, `pnpm exec playwright install chromium` installe le navigateu
 
 ## Afficher un contact
 
-Remplir `phone` ou `email` dans `src/data/site.ts` fait apparaître un bouton dans l'en-tête, le menu et sous les réalisations. Tant que les deux sont à `null`, le site n'a aucun moyen de contact.
+Remplir `phone` ou `email` dans `src/data/site.ts` fait apparaître la demande de devis dans l'en-tête, le menu, le pied de page et sous les réalisations. Le devis part par email, ou par téléphone s'il n'y a pas d'email. Le menu du téléphone et le pied de page affichent aussi le numéro et l'adresse. Tant que les deux sont à `null`, le site n'a aucun moyen de contact.
 
 ## Aperçus
 

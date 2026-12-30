@@ -18,5 +18,5 @@ Site vitrine en français. Commandes et emplacement du contenu dans `README.md`.
 - « Nos chantiers » (`ProjectList`, `cardOpening`) reprend « What we do » de cuberto.com, et « Nos réalisations » (`Gallery`) reprend « Selected work ». La photo d'un chantier remplit sa carte, assombrie du côté du texte. Les cartes s'ouvrent au défilement, aussi sur téléphone.
 - « De père en fils depuis 25 ans » reprend le haut de page de cuberto.com, et les logos clients (`ClientLogos`) le bandeau de nemo-studio-one.vercel.app.
 - Le pied de page (`SiteFooter`, `FooterWordmark`) reprend celui de nemo-studio-one.vercel.app, sur fond clair parce que « Nos réalisations » est déjà sombre. Les cartes de chantiers de sols montrent un sol réel du chantier quand la photo existe, jamais celui d'un autre chantier.
-- Textes relus avec redaction-fondee. « Avec » un client, jamais « pour », l'entreprise a pu intervenir en sous-traitance. Pas de formulaire, le bouton de contact vient de `contactLink`.
+- Textes relus avec redaction-fondee. « Avec » un client, jamais « pour », l'entreprise a pu intervenir en sous-traitance. Pas de formulaire, le bouton de contact vient de `contactLinks`, sur téléphone le menu occupe toute la page.
 - Avant un push, lint, typecheck, tests, build et parcours e2e au vert.

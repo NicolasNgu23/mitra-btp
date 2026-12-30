@@ -106,6 +106,10 @@
   dialog.modal[open] {
     animation: modal-in 220ms var(--ease-out);
   }
+
+  dialog.modal-page[open] {
+    animation-name: hero-fade;
+  }
 }
 
 @keyframes modal-in {
@@ -113,6 +117,11 @@
     opacity: 0;
     transform: scale(0.97);
   }
+}
+
+/* Le menu vit dans l'en-tête, blanc sur la photo d'accueil, mais s'ouvre sur fond clair. */
+dialog.modal .wordmark-trade {
+  fill: var(--color-accent) !important;
 }
 
 dialog.modal::backdrop {

@@ -71,6 +71,7 @@ test("le menu s'ouvre au doigt sans encadré, le clavier garde le sien", async (
   const firstLink = menu.getByRole("link").first();
 
   await expect(menu).toBeFocused();
+  expect(await menu.boundingBox()).toEqual({ x: 0, y: 0, ...page.viewportSize() });
   await expect(menu).toHaveCSS("outline-style", "none");
   await expect(firstLink).toHaveCSS("outline-style", "none");
 

@@ -1,3 +1,5 @@
+import { contactLinks } from "@/lib/contactLinks";
+
 export const SITE_URL = "https://mitra-btp.com";
 
 export const site = {
@@ -34,12 +36,8 @@ export const company: {
   insurance: null,
 };
 
-/** Bouton de contact du site. Il apparaît dès qu'un téléphone ou un email est renseigné. */
-export const contactLink = company.phone
-  ? { href: `tel:${company.phone.replace(/[^\d+]/g, "")}`, label: "Appeler Mitra BTP" }
-  : company.email
-    ? { href: `mailto:${company.email}`, label: "Demander un devis" }
-    : null;
+/** Ces liens apparaissent dès que le téléphone ou l'email est renseigné. */
+export const { phoneLink, emailLink, quoteLink } = contactLinks(company);
 
 export const isLegalNoticeComplete = Object.values(company).every((value) => value !== null);
 

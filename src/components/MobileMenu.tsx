@@ -1,15 +1,21 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import { Mail, Menu, Phone } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import ButtonLink from "@/components/ButtonLink";
 import Modal from "@/components/Modal";
-import { contactLink, navigation } from "@/data/site";
+import Wordmark from "@/components/Wordmark";
+import { emailLink, navigation, phoneLink, quoteLink, site } from "@/data/site";
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const close = () => setIsOpen(false);
+
+  const contacts = [
+    { link: phoneLink, Icon: Phone, action: "Appeler le " },
+    { link: emailLink, Icon: Mail, action: "Écrire à " },
+  ];
 
   return (
     <div className="lg:hidden">
@@ -23,19 +29,42 @@ export default function MobileMenu() {
         <Menu size={24} strokeWidth={1.5} aria-hidden />
       </button>
       {isOpen && (
-        <Modal label="Menu" onClose={close} className="mx-auto mt-2 mb-auto w-[calc(100vw-16px)] max-w-none">
-          <nav aria-label="Menu" className="flex flex-col p-4" onClick={close}>
-            {navigation.map(({ label, href }) => (
-              <Link key={href} href={href} className="flex h-14 items-center text-title">
-                {label}
+        <Modal label="Menu" onClose={close} isFullScreen>
+          <div className="container-page flex min-h-dvh flex-col pb-8">
+            <div className="flex h-16 shrink-0 items-center">
+              <Link href="/" aria-label={`${site.name}, accueil`} onClick={close} className="flex h-10 items-center rounded-lg">
+                <Wordmark className="block w-40" />
               </Link>
-            ))}
-            {contactLink && (
-              <div className="mt-4 grid">
-                <ButtonLink href={contactLink.href}>{contactLink.label}</ButtonLink>
+            </div>
+            <nav aria-label="Menu" className="my-auto flex flex-col gap-2 py-8" onClick={close}>
+              {navigation.map(({ label, href }) => (
+                <Link key={href} href={href} className="flex min-h-14 items-center text-display">
+                  {label}
+                </Link>
+              ))}
+            </nav>
+            {quoteLink && (
+              <div className="grid gap-6">
+                <ul aria-label="Contact" className="grid gap-1">
+                  {contacts.map(
+                    ({ link, Icon, action }) =>
+                      link && (
+                        <li key={link.href}>
+                          <a href={link.href} className="flex min-h-12 items-center gap-3 text-body">
+                            <Icon size={16} strokeWidth={1.5} aria-hidden className="shrink-0" />
+                            <span className="min-w-0 tracking-normal wrap-anywhere">
+                              <span className="sr-only">{action}</span>
+                              {link.label}
+                            </span>
+                          </a>
+                        </li>
+                      ),
+                  )}
+                </ul>
+                <ButtonLink href={quoteLink.href}>{quoteLink.label}</ButtonLink>
               </div>
             )}
-          </nav>
+          </div>
         </Modal>
       )}
     </div>

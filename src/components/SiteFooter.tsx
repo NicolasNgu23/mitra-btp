@@ -2,18 +2,18 @@ import { MoveRight } from "lucide-react";
 import Link from "next/link";
 import FooterWordmark from "@/components/FooterWordmark";
 import RisingWords from "@/components/RisingWords";
-import { company, contactLink, navigation, site } from "@/data/site";
+import { emailLink, navigation, phoneLink, quoteLink, site } from "@/data/site";
 
 /** Reprise du pied de page de nemo-studio-one.vercel.app. */
 export default function SiteFooter() {
   const pills = [
-    ...(contactLink ? [contactLink] : []),
+    ...(quoteLink ? [quoteLink] : []),
     { label: "Voir les chantiers", href: "/#chantiers" },
     { label: "Voir les réalisations", href: "/#realisations" },
   ];
   const links = [
-    ...(company.phone ? [{ label: company.phone, href: `tel:${company.phone.replace(/[^\d+]/g, "")}` }] : []),
-    ...(company.email ? [{ label: company.email, href: `mailto:${company.email}` }] : []),
+    ...(phoneLink ? [phoneLink] : []),
+    ...(emailLink ? [emailLink] : []),
     { label: "Mentions légales", href: "/mentions-legales" },
   ];
 
@@ -22,7 +22,7 @@ export default function SiteFooter() {
       <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
         <div>
           <h2 className="max-w-[12em] text-display">
-            <RisingWords text={contactLink ? "Un chantier à prévoir\u00a0? Parlons-en." : "Carrelage, faïence et sols\u00a0PVC."} />
+            <RisingWords text={quoteLink ? "Un chantier à prévoir\u00a0? Parlons-en." : "Carrelage, faïence et sols\u00a0PVC."} />
           </h2>
           <div className="mt-8 flex flex-wrap gap-2">
             {pills.map(({ label, href }) => (
