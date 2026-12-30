@@ -1,11 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-const variants = {
-  primary: "bg-accent text-white hover:bg-accent-strong",
-  outline: "text-white shadow-[0_0_0_1px_rgb(255_255_255/0.4)] hover:bg-white hover:text-ink focus-visible:outline-white",
-};
-
 const sizes = {
   medium: "h-10 px-4",
   large: "h-12 px-6",
@@ -14,15 +9,14 @@ const sizes = {
 type ButtonLinkProps = {
   href: string;
   children: ReactNode;
-  variant?: keyof typeof variants;
   size?: keyof typeof sizes;
 };
 
-export default function ButtonLink({ href, children, variant = "primary", size = "large" }: ButtonLinkProps) {
+export default function ButtonLink({ href, children, size = "large" }: ButtonLinkProps) {
   return (
     <Link
       href={href}
-      className={`press inline-flex shrink-0 items-center justify-center rounded-lg text-label whitespace-nowrap ${variants[variant]} ${sizes[size]}`}
+      className={`press inline-flex shrink-0 items-center justify-center rounded-lg bg-accent text-label whitespace-nowrap text-white hover:bg-accent-strong ${sizes[size]}`}
     >
       {children}
     </Link>

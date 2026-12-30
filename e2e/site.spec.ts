@@ -170,3 +170,47 @@ test("les photos s'agrandissent, défilent et se ferment de trois façons", asyn
   await page.mouse.click(5, 5);
   await expect(dialog).toHaveCount(0);
 });
+
+test.describe("formulaire de devis", () => {
+  test.beforeEach(async ({ page, isMobile }) => {
+    test.skip(isMobile, "Le formulaire n'existe que sur ordinateur.");
+    await page.goto("/mentions-legales");
+    await page.getByRole("link", { name: "Demander un devis" }).click();
+  });
+
+  const submit = (page: import("@playwright/test").Page) => page.getByRole("button", { name: "Demander un devis" }).click();
+  const fill = async (page: import("@playwright/test").Page) => {
+    await page.getByLabel("Nom", { exact: true }).fill("Ana Martin");
+    await page.getByLabel("Email").fill("ana@exemple.fr");
+    await page.getByLabel("Votre projet").fill("Pose de 40 m² de carrelage.");
+    await submit(page);
+  };
+
+  test("signale les champs vides et place le curseur sur le premier", async ({ page }) => {
+    await submit(page);
+
+    await expect(page.getByLabel("Nom", { exact: true })).toBeFocused();
+    await expect(page.getByText("Indiquez votre nom.")).toBeVisible();
+    await expect(page.getByText("Indiquez une adresse complète")).toBeVisible();
+  });
+
+  test("dit que l'envoi a échoué et garde le texte", async ({ page }) => {
+    // Le vrai serveur, sans clé Resend, répond par un échec.
+    await fill(page);
+
+    await expect(page.getByText("Votre demande n’est pas partie.")).toBeVisible();
+    await expect(page.getByLabel("Votre projet")).toHaveValue("Pose de 40 m² de carrelage.");
+  });
+
+  test("confirme l'envoi", async ({ page }) => {
+    await page.route("/api/contact", (route) => route.fulfill({ json: { ok: true } }));
+    await fill(page);
+
+    await expect(page.getByRole("heading", { name: "Votre demande est envoyée" })).toBeFocused();
+  });
+
+  test("le serveur refuse une demande invalide", async ({ request }) => {
+    expect((await request.post("/api/contact", { data: { email: "x" } })).status()).toBe(400);
+    expect((await request.post("/api/contact", { data: "pas du JSON" })).status()).toBe(400);
+  });
+});

@@ -2,7 +2,7 @@ import Link from "next/link";
 import ButtonLink from "@/components/ButtonLink";
 import MobileMenu from "@/components/MobileMenu";
 import Wordmark from "@/components/Wordmark";
-import { quoteLink, navigation, site } from "@/data/site";
+import { navigation, site } from "@/data/site";
 
 export default function SiteHeader() {
   return (
@@ -21,7 +21,7 @@ export default function SiteHeader() {
               </Link>
             ))}
           </div>
-          {quoteLink && <ButtonLink href={quoteLink.href} size="medium">{quoteLink.label}</ButtonLink>}
+          <ButtonLink href="#devis" size="medium">Demander un devis</ButtonLink>
         </nav>
         <MobileMenu />
       </div>

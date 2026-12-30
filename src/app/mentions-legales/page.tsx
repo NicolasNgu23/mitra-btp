@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { company, isLegalNoticeComplete } from "@/data/site";
+import { company, isLegalNoticeComplete, site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
@@ -46,10 +46,26 @@ export default function LegalNoticePage() {
 
         <section id="donnees">
           <h2 className="text-heading">Vos données</h2>
-          <p className="mt-4">
-            Ce site n’a ni formulaire ni compte, et ne dépose aucun cookie de mesure d’audience ou de publicité.
-            L’hébergeur garde des journaux techniques qui peuvent contenir votre adresse IP.
-          </p>
+          <div className="mt-4 grid gap-4">
+            <p>
+              Le formulaire recueille votre nom, votre email, votre téléphone si vous le donnez et la description de
+              vos travaux. {site.name} s’en sert pour répondre à votre demande et préparer votre devis. Le site ne les
+              enregistre pas, il les transmet par email à l’entreprise avec le service Resend.
+            </p>
+            <p>
+              Vous pouvez demander à consulter, corriger ou supprimer ces données
+              {company.email ? ` en écrivant à ${company.email}` : " en contactant l’entreprise"}. Si la réponse ne vous
+              convient pas, vous pouvez saisir la{" "}
+              <a href="https://www.cnil.fr/fr/plaintes" className="text-accent underline underline-offset-2">
+                CNIL
+              </a>
+              .
+            </p>
+            <p>
+              Ce site ne dépose aucun cookie de mesure d’audience ni de publicité. L’hébergeur garde des journaux
+              techniques qui peuvent contenir votre adresse IP.
+            </p>
+          </div>
         </section>
       </div>
     </main>

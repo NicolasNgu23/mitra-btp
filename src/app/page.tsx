@@ -1,11 +1,10 @@
-import ButtonLink from "@/components/ButtonLink";
 import ClientLogos from "@/components/ClientLogos";
 import Gallery from "@/components/Gallery";
 import Hero from "@/components/Hero";
 import ProjectList from "@/components/ProjectList";
 import RisingWords from "@/components/RisingWords";
 import { projects } from "@/data/projects";
-import { quoteLink, SITE_URL, site } from "@/data/site";
+import { SITE_URL, site } from "@/data/site";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -58,13 +57,6 @@ export default function HomePage() {
             <RisingWords text="Nos réalisations" />
           </h2>
           <Gallery />
-          {quoteLink && (
-            <div className="mt-14 grid sm:justify-center lg:mt-26">
-              <ButtonLink href={quoteLink.href} variant="outline">
-                {quoteLink.label}
-              </ButtonLink>
-            </div>
-          )}
         </div>
       </section>
     </main>

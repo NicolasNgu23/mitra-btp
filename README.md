@@ -31,7 +31,13 @@ La première fois, `pnpm exec playwright install chromium` installe le navigateu
 
 ## Afficher un contact
 
-Remplir `phone` ou `email` dans `src/data/site.ts` fait apparaître la demande de devis dans l'en-tête, le menu, le pied de page et sous les réalisations. Le devis part par email, ou par téléphone s'il n'y a pas d'email. Le menu du téléphone et le pied de page affichent aussi le numéro et l'adresse. Tant que les deux sont à `null`, le site n'a aucun moyen de contact.
+Remplir `phone` et `email` dans `src/data/site.ts` les affiche dans le pied de page et dans le menu du téléphone, avec un bouton de devis qui écrit par email, ou appelle s'il n'y a pas d'email.
+
+## Recevoir les demandes de devis
+
+Le formulaire du pied de page, sur ordinateur, envoie un email par [Resend](https://resend.com). Copier `.env.example` en `.env.local` et le remplir, puis ajouter les mêmes variables chez l'hébergeur. Sans elles, le formulaire affiche que la demande n'est pas partie.
+
+Un champ invisible écarte les robots simples. Avant la mise en ligne, ajouter une limite de requêtes sur `/api/contact` dans le pare-feu de l'hébergeur.
 
 ## Aperçus
 
