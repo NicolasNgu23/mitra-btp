@@ -275,7 +275,7 @@ dialog.modal::backdrop {
   }
 }
 
-/* `--opening` va de 0 (fermée, claire) à 1 (ouverte, sombre). Le défilement la règle, ou `data-open` sur téléphone. */
+/* `--opening` va de 0 (fermée, claire) à 1 (ouverte, sombre). Le défilement la règle. */
 .project-card {
   --eased: calc(1 - (1 - var(--opening)) * (1 - var(--opening)) * (1 - var(--opening)));
   /* Le texte bascule vite au clair, pour ne jamais se fondre dans le gris du passage. */
@@ -312,41 +312,8 @@ dialog.modal::backdrop {
 }
 
 @media (width < 768px) {
-  .project-card {
-    transition: --opening 700ms var(--ease-out);
-
-    &[data-open="false"] {
-      --opening: 0;
-    }
-  }
-
   .project-visual::after {
     background: linear-gradient(rgb(18 20 15 / 0.85), rgb(18 20 15 / 0.65));
-  }
-
-  .project-panel {
-    display: grid;
-    grid-template-rows: 1fr;
-    height: auto;
-    transition:
-      grid-template-rows 700ms var(--ease-out),
-      visibility 700ms;
-
-    [data-open="false"] & {
-      grid-template-rows: 0fr;
-      visibility: hidden;
-    }
-  }
-
-  .project-content {
-    min-height: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-card,
-  .project-panel {
-    transition: none;
   }
 }
 

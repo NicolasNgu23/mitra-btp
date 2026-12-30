@@ -115,22 +115,11 @@ test("le logo géant rétrécit jusqu'à prendre la place de celui de l'en-tête
   await expect(small).toBeVisible();
 });
 
-test("les chantiers s'ouvrent au défilement, ou au toucher sur téléphone", async ({ page, isMobile }) => {
+test("les chantiers s'ouvrent au défilement, aussi sur téléphone", async ({ page }) => {
   await page.goto("/");
   const card = page.getByRole("listitem").filter({ hasText: "Crespières Château" });
   const link = card.getByRole("link", { name: "Voir la résidence de Crespières" });
   const list = page.locator("#chantiers");
-
-  if (isMobile) {
-    const toggle = card.getByRole("button", { name: "Crespières Château" });
-    await expect(link).toBeHidden();
-    await toggle.click();
-    await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    await expect(link).toBeVisible();
-    await toggle.click();
-    await expect(link).toBeHidden();
-    return;
-  }
 
   const placeAt = (share: number) =>
     card.evaluate((element, target) => {
@@ -146,8 +135,7 @@ test("les chantiers s'ouvrent au défilement, ou au toucher sur téléphone", as
   expect((await list.boundingBox())!.height).toBe(listHeight);
 });
 
-test("un chantier fermé s'ouvre quand le clavier atteint son lien", async ({ page, isMobile }) => {
-  test.skip(isMobile, "Sur téléphone, le lien d'une carte fermée est hors du parcours clavier.");
+test("un chantier fermé s'ouvre quand le clavier atteint son lien", async ({ page }) => {
   await page.goto("/");
   const link = page.getByRole("link", { name: "Voir le quartier de Clamart" });
 

@@ -1,31 +1,25 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import ProjectCard from "@/components/ProjectCard";
 import type { Project } from "@/data/projects";
 import { cardOpening } from "@/lib/cardOpening";
 
 /**
- * Section « What we do » de cuberto.com : les cartes s'ouvrent une à une au défilement, et au toucher sur téléphone.
+ * Section « What we do » de cuberto.com : les cartes s'ouvrent une à une au défilement.
  * La hauteur de la liste dépliée est réservée, pour que rien ne bouge sous elle.
  */
 export default function ProjectList({ projects }: { projects: Project[] }) {
   const frameRef = useRef<HTMLDivElement>(null);
-  const [openCards, setOpenCards] = useState<ReadonlySet<number>>(new Set([0]));
-
-  const toggle = (index: number) =>
-    setOpenCards((current) => {
-      const next = new Set(current);
-      if (!next.delete(index)) next.add(index);
-      return next;
-    });
 
   useEffect(() => {
     const frame = frameRef.current;
     if (!frame) return;
     const cards = [...frame.querySelectorAll<HTMLElement>(".project-card")];
-    const isScrollDriven = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    const isScrollDriven = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const isTouch = window.matchMedia("(pointer: coarse)");
     let places: { top: number; height: number }[] = [];
+    let viewportHeight = window.innerHeight;
 
     const reset = () => {
       frame.style.height = "";
@@ -41,11 +35,12 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
       cards.forEach((card, index) => {
         if (index === 0) return;
         const { top, height } = places[index];
-        card.style.setProperty("--opening", String(cardOpening({ top: frameTop + top, height }, window.innerHeight)));
+        card.style.setProperty("--opening", String(cardOpening({ top: frameTop + top, height }, viewportHeight)));
       });
     };
     const measure = () => {
       reset();
+      viewportHeight = window.innerHeight;
       if (!isScrollDriven.matches) return;
       const frameTop = frame.getBoundingClientRect().top;
       places = cards.map((card) => {
@@ -61,8 +56,12 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
     measure();
     let width = window.innerWidth;
     const onResize = () => {
-      // Sur téléphone, la barre d'adresse change la hauteur sans rien changer à la mise en page.
-      if (window.innerWidth === width) return update();
+      if (window.innerWidth === width) {
+        // Sur téléphone, la barre d'adresse change la hauteur en plein défilement, les cartes feraient un bond.
+        if (isTouch.matches) return;
+        viewportHeight = window.innerHeight;
+        return update();
+      }
       width = window.innerWidth;
       measure();
     };
@@ -71,7 +70,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
       const place = card && places[cards.indexOf(card)];
       if (!place) return;
       const bottom = frame.getBoundingClientRect().top + place.top + place.height;
-      const hidden = bottom - 0.8 * window.innerHeight;
+      const hidden = bottom - 0.8 * viewportHeight;
       if (hidden > 0) window.scrollBy({ top: hidden, behavior: "instant" });
     };
     document.fonts.ready.then(measure);
@@ -92,13 +91,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
     <div ref={frameRef}>
       <ul className="grid gap-2">
         {projects.map((project, index) => (
-          <ProjectCard
-            key={project.title}
-            project={project}
-            position={index + 1}
-            isOpen={openCards.has(index)}
-            onToggle={() => toggle(index)}
-          />
+          <ProjectCard key={project.title} project={project} position={index + 1} />
         ))}
       </ul>
     </div>
